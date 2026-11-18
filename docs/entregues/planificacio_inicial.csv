@@ -1,0 +1,28 @@
+Codi,Tasca,Fase,Inici previst,Fi prevista,Hores estimades,Sprint,Fita
+F0.1,Proposta de projecte inicial,Fase 0. Planificació i proposta,2026-10-09,2026-10-11,0,,
+F0.2,Anàlisi de competència i cronograma (1a Part),Fase 0. Planificació i proposta,2026-10-30,2026-11-01,0,,Lliurament 1a part
+T1,Recursos de programari del projecte,Fase 1. Anàlisi del sistema,2026-11-02,2026-11-04,2,Sprint 1,
+T2,Requisits funcionals i no funcionals,Fase 1. Anàlisi del sistema,2026-11-03,2026-11-07,3,Sprint 1,
+T3,Model entitat-relació (E/R),Fase 1. Anàlisi del sistema,2026-11-08,2026-11-11,3,Sprint 1,
+T4,Diagrama de casos d'ús,Fase 1. Anàlisi del sistema,2026-11-10,2026-11-12,2,Sprint 1,
+T5,Redacció i lliurament de la 2a part (Fita 18/11),Fase 1. Anàlisi del sistema,2026-11-14,2026-11-18,2,Sprint 2,Lliurament 2a part
+T6,Model relacional de la base de dades,Fase 2. Disseny de la solució,2026-11-12,2026-11-14,2,Sprint 2,
+T7,Disseny de la interfície i wireframes,Fase 2. Disseny de la solució,2026-11-15,2026-11-19,3,Sprint 2,
+T8,Diagrama de classes (models Django),Fase 2. Disseny de la solució,2026-11-19,2026-11-21,1,Sprint 3,
+T9,Disseny de la infraestructura física,Fase 2. Disseny de la solució,2026-11-21,2026-11-22,1,Sprint 3,
+T10,"Entorn dev, repositori Git i esquelet Django",Fase 3. Implementació / Programació,2026-11-05,2026-11-08,2,Sprint 1,
+T11,"Registre, accés i rols (narrador/jugador)",Fase 3. Implementació / Programació,2026-11-07,2026-11-14,3,Sprint 1,
+T12,Gestió de campanyes i permisos de visibilitat,Fase 3. Implementació / Programació,2026-11-18,2026-11-25,3,Sprint 2,
+T13,Fitxes de personatge (versió simplificada),Fase 3. Implementació / Programació,2026-11-21,2026-11-29,4,Sprint 3,
+T14,Galeria PNJ/bestiari i biblioteca recursos,Fase 3. Implementació / Programació,2026-11-24,2026-12-02,4,Sprint 3,
+T15,Plantilles HTML/CSS i interfície d'usuari,Fase 3. Implementació / Programació,2026-11-26,2026-12-02,2,Sprint 4,
+T16,Pla de proves funcionals i seguretat (Beta),Fase 4. Proves i control de qualitat,2026-11-29,2026-12-03,3,Sprint 4,
+T17,Proves d'usabilitat amb jugadors reals,Fase 4. Proves i control de qualitat,2026-12-01,2026-12-03,2,Sprint 4,
+T18,Correcció d'errors detectats,Fase 4. Proves i control de qualitat,2026-12-07,2026-12-09,1,Sprint 5,
+T19,Creació de les 2 màquines virtuals i xarxa,Fase 5. Producció i desplegament,2026-11-20,2026-11-24,2,Sprint 3,
+T20,Instal·lació Apache/MariaDB i desplegament,Fase 5. Producció i desplegament,2026-11-26,2026-11-30,3,Sprint 4,
+T21,"HTTPS, VirtualHost, domini propi i tallafoc",Fase 5. Producció i desplegament,2026-11-30,2026-12-02,2,Sprint 4,
+T22,Redacció i lliurament de la 3a part (Fita 04/12),Fase 6. Documentació i defensa final,2026-11-29,2026-12-04,3,Sprint 4,Lliurament 3a part
+T23,Documentació final (conclusions i annexos),Fase 6. Documentació i defensa final,2026-12-05,2026-12-09,3,Sprint 5,
+T24,Vídeo de demostració i defensa (10 min .mp4),Fase 6. Documentació i defensa final,2026-12-08,2026-12-10,3,Sprint 5,
+T25,Revisió final i lliurament (Fita 10/12),Fase 6. Documentació i defensa final,2026-12-10,2026-12-10,1,Sprint 5,Lliurament final
