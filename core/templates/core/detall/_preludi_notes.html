@@ -1,0 +1,27 @@
+    <!-- Preludio público -->
+    {% if personatge.historia_json.preludi %}
+    <div class="card card-vampirol p-4 mb-4">
+        <h5 class="border-bottom border-danger pb-2 mb-3" style="color: #eb3b4a;">Descripción y Preludio</h5>
+        <p class="text-light mb-0" style="white-space: pre-line;">{{ personatge.historia_json.preludi }}</p>
+    </div>
+    {% endif %}
+
+    <!-- Notas privadas y guardado en partida -->
+    {% if pot_veure_privat %}
+    <div class="card card-vampirol border-danger p-4 mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="mb-0" style="color: #eb3b4a;">Notas privadas del personaje</h5>
+            <span class="badge bg-danger">Solo visible para el propietario y el Narrador</span>
+        </div>
+        <textarea id="sessio_notes_privades" rows="3" class="form-control mb-3">{{ personatge.notes_privades|default:'' }}</textarea>
+    </div>
+    {% endif %}
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-5">
+        <span id="estatGuardatPartida" class="small text-secondary"></span>
+        {% if pot_veure_privat %}
+        <button type="button" id="btnGuardarPartida" class="btn btn-sang" data-url="{% url 'actualitzar_fitxa_sessio' campanya.id personatge.id %}">
+            Guardar cambios de partida
+        </button>
+        {% endif %}
+    </div>

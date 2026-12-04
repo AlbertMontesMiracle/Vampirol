@@ -1,0 +1,21 @@
+    <!-- Descripción -->
+    <div class="card card-vampirol p-4 mb-4">
+        <h5 class="border-bottom border-danger pb-2 mb-3" style="color: #eb3b4a;">Descripción</h5>
+        {% with h=personatge.historia_json %}
+        <div class="row g-2 small">
+            <div class="col-sm-3"><span class="text-secondary">Nacimiento:</span> {{ h.data_naixement|default:"—" }}</div>
+            <div class="col-sm-3"><span class="text-secondary">R.I.P.:</span> {{ h.rip|default:"—" }}</div>
+            <div class="col-sm-3"><span class="text-secondary">Pelo:</span> {{ h.aparença.cabell|default:"—" }}</div>
+            <div class="col-sm-3"><span class="text-secondary">Ojos:</span> {{ h.aparença.ulls|default:"—" }}</div>
+            <div class="col-sm-3"><span class="text-secondary">Raza:</span> {{ h.aparença.raca|default:"—" }}</div>
+            <div class="col-sm-3"><span class="text-secondary">Nacionalidad:</span> {{ h.aparença.nacionalitat|default:"—" }}</div>
+            <div class="col-sm-3"><span class="text-secondary">Altura:</span> {{ h.aparença.alcada|default:"—" }}</div>
+            <div class="col-sm-3"><span class="text-secondary">Peso:</span> {{ h.aparença.pes|default:"—" }}</div>
+            <div class="col-sm-3"><span class="text-secondary">Sexo:</span> {{ h.aparença.sexe|default:"—" }}</div>
+        </div>
+        {% if h.descripcio %}<p class="text-light mt-3 mb-0" style="white-space: pre-line;">{{ h.descripcio }}</p>{% endif %}
+        {% if h.objectius %}<h6 class="text-secondary text-uppercase small mt-3">Objetivos</h6><p class="text-light mb-0" style="white-space: pre-line;">{{ h.objectius }}</p>{% endif %}
+        {% if h.aliats_detall %}<h6 class="text-secondary text-uppercase small mt-3">Aliados, Contactos y Mentores</h6><p class="text-light mb-0" style="white-space: pre-line;">{{ h.aliats_detall }}</p>{% endif %}
+        {% endwith %}
+    </div>
+

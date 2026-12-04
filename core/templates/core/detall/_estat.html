@@ -1,0 +1,77 @@
+    <!-- Estado, Sangre, Voluntad, XP y Méritos/Defectos -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="card card-vampirol p-4 h-100">
+                <h5 class="border-bottom border-danger pb-2 mb-3" style="color: #eb3b4a;">Estado, Sangre y Experiencia</h5>
+
+                <div class="d-flex justify-content-between align-items-center mb-2 small">
+                    <span>Fuerza de Voluntad actual:</span>
+                    <input type="hidden" id="sessio_voluntat_actual" data-min="0" data-max="{{ personatge.forca_voluntat_max }}" value="{{ personatge.forca_voluntat_actual|default:1 }}">
+                    <div class="dots-group" data-target="sessio_voluntat_actual">
+                        <span class="dot-v20" data-val="1"></span><span class="dot-v20" data-val="2"></span><span class="dot-v20" data-val="3"></span><span class="dot-v20" data-val="4"></span><span class="dot-v20" data-val="5"></span><span class="dot-v20" data-val="6"></span><span class="dot-v20" data-val="7"></span><span class="dot-v20" data-val="8"></span><span class="dot-v20" data-val="9"></span><span class="dot-v20" data-val="10"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small mb-1">
+                        <span>Reserva de Sangre:</span>
+                        <span id="sessioInfoSang">{{ personatge.reserva_sang_actual }} / {{ personatge.reserva_sang_max }} puntos de sangre</span>
+                    </div>
+                    <input type="hidden" id="sessio_sang_max" value="{{ personatge.reserva_sang_max|default:11 }}">
+                    <input type="hidden" id="sessio_sang_actual" value="{{ personatge.reserva_sang_actual|default:11 }}">
+                    <div class="d-flex flex-wrap gap-1 p-2 rounded border border-secondary bg-dark" id="sessioGraellaSang"></div>
+                </div>
+
+                <div class="row g-2 small">
+                    <div class="col-6">
+                        <label class="form-label mb-1">XP Total</label>
+                        <input type="number" id="sessio_xp_total" min="0" class="form-control form-control-sm" value="{{ personatge.xp_total|default:0 }}">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label mb-1">XP Gastada</label>
+                        <input type="number" id="sessio_xp_gastada" min="0" class="form-control form-control-sm" value="{{ personatge.xp_gastada|default:0 }}">
+                    </div>
+                </div>
+
+                {% if personatge.merits_defectes_json.debilitat_clan %}
+                    <div class="pt-2 mt-3 border-top border-secondary small">
+                        <span class="text-secondary d-block">Debilidad del Clan:</span>
+                        <span class="text-light">{{ personatge.merits_defectes_json.debilitat_clan }}</span>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card card-vampirol p-4 h-100">
+                <h5 class="border-bottom border-danger pb-2 mb-3" style="color: #eb3b4a;">Méritos y Defectos</h5>
+                <div class="row small">
+                    <div class="col-6">
+                        <h6 class="text-secondary text-uppercase small">Méritos</h6>
+                        {% if personatge.merits_defectes_json.merits %}
+                            <ul class="list-unstyled mb-0">
+                                {% for m in personatge.merits_defectes_json.merits %}
+                                    <li class="py-1 border-bottom border-secondary">{{ m.nom }} <span class="text-secondary">({{ m.cost }}{% if m.tipus %} · {{ m.tipus }}{% endif %})</span></li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <p class="text-muted mb-0">Sin méritos.</p>
+                        {% endif %}
+                    </div>
+                    <div class="col-6">
+                        <h6 class="text-secondary text-uppercase small">Defectos</h6>
+                        {% if personatge.merits_defectes_json.defectes %}
+                            <ul class="list-unstyled mb-0">
+                                {% for d in personatge.merits_defectes_json.defectes %}
+                                    <li class="py-1 border-bottom border-secondary">{{ d.nom }} <span class="text-secondary">({{ d.cost }}{% if d.tipus %} · {{ d.tipus }}{% endif %})</span></li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <p class="text-muted mb-0">Sin defectos.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+

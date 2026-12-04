@@ -1,0 +1,57 @@
+    <!-- Combate, Armadura y Posesiones -->
+    <div class="card card-vampirol p-4 mb-4">
+        <h5 class="border-bottom border-danger pb-2 mb-3" style="color: #eb3b4a;">Combate y Posesiones</h5>
+        <div class="row g-4 small">
+            <div class="col-md-8">
+                <h6 class="text-secondary text-uppercase small">Armas</h6>
+                {% if personatge.possessions_json.armes %}
+                <div class="table-responsive">
+                    <table class="table table-sm table-dark align-middle mb-0">
+                        <thead><tr><th>Arma</th><th>Dif.</th><th>Daño</th><th>Alcance</th><th>Frec.</th><th>Cargador</th><th>Ocultación</th></tr></thead>
+                        <tbody>
+                        {% for a in personatge.possessions_json.armes %}
+                            <tr><td>{{ a.nom }}</td><td>{{ a.dif }}</td><td>{{ a.dany }}</td><td>{{ a.abast }}</td><td>{{ a.frequencia }}</td><td>{{ a.carregador }}</td><td>{{ a.ocultacio }}</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}<p class="text-muted mb-0">Sin armas.</p>{% endif %}
+            </div>
+            <div class="col-md-4">
+                <h6 class="text-secondary text-uppercase small">Armadura</h6>
+                {% with ar=personatge.salut_armadura_json.armadura %}
+                    <div>Clase: <span class="text-light">{{ ar.classe|default:"—" }}</span></div>
+                    <div>Valor: <span class="text-light">{{ ar.valor }}</span> · Penalización: <span class="text-light">{{ ar.penalitzacio }}</span></div>
+                    {% if ar.descripcio %}<div class="text-secondary">{{ ar.descripcio }}</div>{% endif %}
+                {% endwith %}
+            </div>
+            <div class="col-md-4">
+                <h6 class="text-secondary text-uppercase small">Monedas</h6>
+                {% with m=personatge.possessions_json.monedes %}
+                    Oro {{ m.or }} · Plata {{ m.plata }} · Cobre {{ m.coure }}
+                {% endwith %}
+            </div>
+            <div class="col-md-4">
+                <h6 class="text-secondary text-uppercase small">Equipo portado</h6>
+                {% for x in personatge.possessions_json.equip_portat %}<div>{{ x }}</div>{% empty %}<span class="text-muted">—</span>{% endfor %}
+            </div>
+            <div class="col-md-4">
+                <h6 class="text-secondary text-uppercase small">Equipo poseído</h6>
+                {% for x in personatge.possessions_json.equip_permanent %}<div>{{ x }}</div>{% empty %}<span class="text-muted">—</span>{% endfor %}
+            </div>
+            <div class="col-md-4">
+                <h6 class="text-secondary text-uppercase small">Refugio</h6>
+                <div>{{ personatge.possessions_json.refugi.localitzacio|default:"—" }}</div>
+                <div class="text-secondary">{{ personatge.possessions_json.refugi.descripcio }}</div>
+            </div>
+            <div class="col-md-4">
+                <h6 class="text-secondary text-uppercase small">Terrenos de alimentación</h6>
+                <div>{{ personatge.possessions_json.terrenys_alimentacio|default:"—" }}</div>
+            </div>
+            <div class="col-md-4">
+                <h6 class="text-secondary text-uppercase small">Transporte</h6>
+                <div>{{ personatge.possessions_json.transport|default:"—" }}</div>
+            </div>
+        </div>
+    </div>
+

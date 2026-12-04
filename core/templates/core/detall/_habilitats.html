@@ -1,0 +1,45 @@
+    <!-- Habilidades interactivas con bolitas -->
+    <div class="card card-vampirol p-4 mb-4">
+        <h5 class="border-bottom border-danger pb-2 mb-3" style="color: #eb3b4a;">Habilidades</h5>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <h6 class="text-secondary text-uppercase small mb-2">Talentos</h6>
+                {% for clau, val in personatge.habilitats_json.talents.items %}
+                    <div class="d-flex justify-content-between align-items-center py-1 border-bottom border-secondary small">
+                        <span class="text-capitalize">{{ clau|cut:"_" }}</span>
+                        <input type="hidden" id="sessio_hab_tal_{{ forloop.counter }}" class="sessio-hab" data-grup="talents" data-clau="{{ clau }}" data-min="0" value="{{ val }}">
+                        <div class="dots-group" data-target="sessio_hab_tal_{{ forloop.counter }}">
+                            <span class="dot-v20" data-val="1"></span><span class="dot-v20" data-val="2"></span><span class="dot-v20" data-val="3"></span><span class="dot-v20" data-val="4"></span><span class="dot-v20" data-val="5"></span>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="col-md-4">
+                <h6 class="text-secondary text-uppercase small mb-2">Técnicas</h6>
+                {% for clau, val in personatge.habilitats_json.tecniques.items %}
+                    <div class="d-flex justify-content-between align-items-center py-1 border-bottom border-secondary small">
+                        <span class="text-capitalize">{{ clau|cut:"_" }}</span>
+                        <input type="hidden" id="sessio_hab_tec_{{ forloop.counter }}" class="sessio-hab" data-grup="tecniques" data-clau="{{ clau }}" data-min="0" value="{{ val }}">
+                        <div class="dots-group" data-target="sessio_hab_tec_{{ forloop.counter }}">
+                            <span class="dot-v20" data-val="1"></span><span class="dot-v20" data-val="2"></span><span class="dot-v20" data-val="3"></span><span class="dot-v20" data-val="4"></span><span class="dot-v20" data-val="5"></span>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="col-md-4">
+                <h6 class="text-secondary text-uppercase small mb-2">Conocimientos</h6>
+                {% for clau, val in personatge.habilitats_json.coneixements.items %}
+                    <div class="d-flex justify-content-between align-items-center py-1 border-bottom border-secondary small">
+                        <span class="text-capitalize">{{ clau|cut:"_" }}</span>
+                        <input type="hidden" id="sessio_hab_con_{{ forloop.counter }}" class="sessio-hab" data-grup="coneixements" data-clau="{{ clau }}" data-min="0" value="{{ val }}">
+                        <div class="dots-group" data-target="sessio_hab_con_{{ forloop.counter }}">
+                            <span class="dot-v20" data-val="1"></span><span class="dot-v20" data-val="2"></span><span class="dot-v20" data-val="3"></span><span class="dot-v20" data-val="4"></span><span class="dot-v20" data-val="5"></span>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
