@@ -228,7 +228,12 @@ function recalcularTot() {
     document.getElementById('armes_json').value = JSON.stringify(arrArmes);
     actualitzarEstatArmes();
 
-    return { gratuitsDisponibles, guanyDefectes };
+    const estat = {
+        gratuitsDisponibles, guanyDefectes, extraAttr, extraHab, circulosSobreTres,
+        extraDisc, extraRer, extraVirt, extraCami, extraVol,
+    };
+    mostrarAvisosEstat(construirAvisosEstat(estat));
+    return estat;
 }
 // #endregion
 

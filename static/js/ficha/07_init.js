@@ -113,9 +113,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    form.addEventListener('submit', () => {
+    form.addEventListener('submit', (e) => {
         sincronitzarNaturaConducta();
-        recalcularTot();
+        const estat = recalcularTot();
+        if (!validarAbansDeDesar(form, estat)) e.preventDefault();
     });
+
+    inicialitzarAvisosEntrada(form);
 });
 // #endregion
