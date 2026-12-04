@@ -1,0 +1,33 @@
+    <!-- Cabecera de la Ficha -->
+    <div class="card card-vampirol p-4 mb-4">
+        <div class="row align-items-center g-4">
+            {% if personatge.imatge %}
+                <div class="col-md-3 text-center">
+                    <img src="{{ personatge.imatge.url }}" alt="{{ personatge.nom }}" class="img-fluid rounded border border-danger" style="max-height: 220px; object-fit: cover;">
+                </div>
+            {% endif %}
+            <div class="{% if personatge.imatge %}col-md-9{% else %}col-12{% endif %}">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                    <div>
+                        <h2 class="mb-1" style="color: #eb3b4a;">{{ personatge.nom }}</h2>
+                        <p class="text-secondary mb-2">
+                            <strong>Clan {{ personatge.clan }}</strong> · {{ personatge.generacio }}ª Generación · Jugador: <span class="text-light">{{ personatge.jugador.username }}</span>
+                        </p>
+                    </div>
+                    <span class="badge bg-danger fs-6">{{ personatge.cami }} ({{ personatge.puntuacio_cami }})</span>
+                </div>
+
+                <div class="row g-2 mt-2 small text-light">
+                    <div class="col-sm-3"><span class="text-secondary">Sire:</span> {{ personatge.sire|default:"Desconocido" }}</div>
+                    <div class="col-sm-3"><span class="text-secondary">Naturaleza:</span> {{ personatge.naturalesa|default:"—" }}</div>
+                    <div class="col-sm-3"><span class="text-secondary">Conducta:</span> {{ personatge.conducta|default:"—" }}</div>
+                    <div class="col-sm-3"><span class="text-secondary">Concepto:</span> {{ personatge.concepte|default:"—" }}</div>
+                    {% if personatge.historia_json.edat or personatge.historia_json.edat_aparent %}
+                        <div class="col-sm-3"><span class="text-secondary">Edad real:</span> {{ personatge.historia_json.edat|default:"—" }}</div>
+                        <div class="col-sm-3"><span class="text-secondary">Edad aparente:</span> {{ personatge.historia_json.edat_aparent|default:"—" }}</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+

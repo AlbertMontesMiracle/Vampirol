@@ -1,0 +1,99 @@
+    <!-- Atributos interactivos con bolitas -->
+    <div class="card card-vampirol p-4 mb-4">
+        <h5 class="border-bottom border-danger pb-2 mb-3" style="color: #eb3b4a;">Atributos (Clic para ajustar en partida)</h5>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <h6 class="text-secondary text-uppercase small mb-2">Físicos</h6>
+                {% with v=personatge.atributs_json.fisics.forca|default:1 %}
+                <div class="d-flex justify-content-between align-items-center py-1 border-bottom border-secondary">
+                    <span>Fuerza</span>
+                    <input type="hidden" id="sessio_attr_forca" class="sessio-attr" data-grup="fisics" data-clau="forca" data-min="1" value="{{ v }}">
+                    <div class="dots-group" data-target="sessio_attr_forca">
+                        <span class="dot-v20" data-val="1"></span><span class="dot-v20" data-val="2"></span><span class="dot-v20" data-val="3"></span><span class="dot-v20" data-val="4"></span><span class="dot-v20" data-val="5"></span>
+                    </div>
+                </div>
+                {% endwith %}
+                {% with v=personatge.atributs_json.fisics.destresa|default:1 %}
+                <div class="d-flex justify-content-between align-items-center py-1 border-bottom border-secondary">
+                    <span>Destreza</span>
+                    <input type="hidden" id="sessio_attr_destresa" class="sessio-attr" data-grup="fisics" data-clau="destresa" data-min="1" value="{{ v }}">
+                    <div class="dots-group" data-target="sessio_attr_destresa">
+                        <span class="dot-v20" data-val="1"></span><span class="dot-v20" data-val="2"></span><span class="dot-v20" data-val="3"></span><span class="dot-v20" data-val="4"></span><span class="dot-v20" data-val="5"></span>
+                    </div>
+                </div>
+                {% endwith %}
+                {% with v=personatge.atributs_json.fisics.resistencia|default:1 %}
+                <div class="d-flex justify-content-between align-items-center py-1">
+                    <span>Resistencia</span>
+                    <input type="hidden" id="sessio_attr_resistencia" class="sessio-attr" data-grup="fisics" data-clau="resistencia" data-min="1" value="{{ v }}">
+                    <div class="dots-group" data-target="sessio_attr_resistencia">
+                        <span class="dot-v20" data-val="1"></span><span class="dot-v20" data-val="2"></span><span class="dot-v20" data-val="3"></span><span class="dot-v20" data-val="4"></span><span class="dot-v20" data-val="5"></span>
+                    </div>
+                </div>
+                {% endwith %}
+            </div>
+
+            <div class="col-md-4">
+                <h6 class="text-secondary text-uppercase small mb-2">Sociales</h6>
+                {% with v=personatge.atributs_json.socials.carisma|default:1 %}
+                <div class="d-flex justify-content-between align-items-center py-1 border-bottom border-secondary">
+                    <span>Carisma</span>
+                    <input type="hidden" id="sessio_attr_carisma" class="sessio-attr" data-grup="socials" data-clau="carisma" data-min="1" value="{{ v }}">
+                    <div class="dots-group" data-target="sessio_attr_carisma">
+                        <span class="dot-v20" data-val="1"></span><span class="dot-v20" data-val="2"></span><span class="dot-v20" data-val="3"></span><span class="dot-v20" data-val="4"></span><span class="dot-v20" data-val="5"></span>
+                    </div>
+                </div>
+                {% endwith %}
+                {% with v=personatge.atributs_json.socials.manipulacio|default:1 %}
+                <div class="d-flex justify-content-between align-items-center py-1 border-bottom border-secondary">
+                    <span>Manipulación</span>
+                    <input type="hidden" id="sessio_attr_manipulacio" class="sessio-attr" data-grup="socials" data-clau="manipulacio" data-min="1" value="{{ v }}">
+                    <div class="dots-group" data-target="sessio_attr_manipulacio">
+                        <span class="dot-v20" data-val="1"></span><span class="dot-v20" data-val="2"></span><span class="dot-v20" data-val="3"></span><span class="dot-v20" data-val="4"></span><span class="dot-v20" data-val="5"></span>
+                    </div>
+                </div>
+                {% endwith %}
+                {% with v=personatge.atributs_json.socials.aparenca|default:1 min_ap=0 %}
+                <div class="d-flex justify-content-between align-items-center py-1">
+                    <span>Apariencia</span>
+                    <input type="hidden" id="sessio_attr_aparenca" class="sessio-attr" data-grup="socials" data-clau="aparenca" data-min="{% if personatge.clan == 'Nosferatu' %}0{% else %}1{% endif %}" value="{{ v }}">
+                    <div class="dots-group" data-target="sessio_attr_aparenca">
+                        <span class="dot-v20" data-val="1"></span><span class="dot-v20" data-val="2"></span><span class="dot-v20" data-val="3"></span><span class="dot-v20" data-val="4"></span><span class="dot-v20" data-val="5"></span>
+                    </div>
+                </div>
+                {% endwith %}
+            </div>
+
+            <div class="col-md-4">
+                <h6 class="text-secondary text-uppercase small mb-2">Mentales</h6>
+                {% with v=personatge.atributs_json.mentals.percepcio|default:1 %}
+                <div class="d-flex justify-content-between align-items-center py-1 border-bottom border-secondary">
+                    <span>Percepción</span>
+                    <input type="hidden" id="sessio_attr_percepcio" class="sessio-attr" data-grup="mentals" data-clau="percepcio" data-min="1" value="{{ v }}">
+                    <div class="dots-group" data-target="sessio_attr_percepcio">
+                        <span class="dot-v20" data-val="1"></span><span class="dot-v20" data-val="2"></span><span class="dot-v20" data-val="3"></span><span class="dot-v20" data-val="4"></span><span class="dot-v20" data-val="5"></span>
+                    </div>
+                </div>
+                {% endwith %}
+                {% with v=personatge.atributs_json.mentals.inteligencia|default:1 %}
+                <div class="d-flex justify-content-between align-items-center py-1 border-bottom border-secondary">
+                    <span>Inteligencia</span>
+                    <input type="hidden" id="sessio_attr_inteligencia" class="sessio-attr" data-grup="mentals" data-clau="inteligencia" data-min="1" value="{{ v }}">
+                    <div class="dots-group" data-target="sessio_attr_inteligencia">
+                        <span class="dot-v20" data-val="1"></span><span class="dot-v20" data-val="2"></span><span class="dot-v20" data-val="3"></span><span class="dot-v20" data-val="4"></span><span class="dot-v20" data-val="5"></span>
+                    </div>
+                </div>
+                {% endwith %}
+                {% with v=personatge.atributs_json.mentals.astucia|default:1 %}
+                <div class="d-flex justify-content-between align-items-center py-1">
+                    <span>Astucia</span>
+                    <input type="hidden" id="sessio_attr_astucia" class="sessio-attr" data-grup="mentals" data-clau="astucia" data-min="1" value="{{ v }}">
+                    <div class="dots-group" data-target="sessio_attr_astucia">
+                        <span class="dot-v20" data-val="1"></span><span class="dot-v20" data-val="2"></span><span class="dot-v20" data-val="3"></span><span class="dot-v20" data-val="4"></span><span class="dot-v20" data-val="5"></span>
+                    </div>
+                </div>
+                {% endwith %}
+            </div>
+        </div>
+    </div>
+

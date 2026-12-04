@@ -11,7 +11,7 @@
     <span class="badge bg-dark border border-secondary text-secondary">Vampiro: Edad Oscura 20º Aniversario</span>
 </div>
 
-<h2 class="mb-3 fw-bold" style="color: #e04842;">Crear Hoja de Personaje</h2>
+<h2 class="mb-3 fw-bold" style="color: #e04842;">{% if editant %}Editar Hoja de Personaje{% else %}Crear Hoja de Personaje{% endif %}</h2>
 
 <div class="barra-punts rounded p-3 mb-4 shadow-sm">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
@@ -36,6 +36,7 @@
 
 <form method="POST" id="formPersonatge">
     {% csrf_token %}
+    {% if editant %}{{ dades_personatge|json_script:"dadesPersonatge" }}{% endif %}
     <input type="hidden" name="disciplines_json" id="disciplines_json" value="{}">
     <input type="hidden" name="sendes_json" id="sendes_json" value="{}">
     <input type="hidden" name="rituals_json" id="rituals_json" value="[]">
@@ -130,10 +131,6 @@
             <div class="col-md-3">
                 <label class="form-label small fw-bold">Sexo</label>
                 <input type="text" name="sexe" class="form-control form-control-sm" placeholder="Ej: Hombre / Mujer">
-            </div>
-            <div class="col-md-3">
-                <label class="form-label small fw-bold">Cabello y Ojos</label>
-                <input type="text" name="cabell_ulls" class="form-control form-control-sm" placeholder="Ej: Castaño / Grises">
             </div>
         </div>
     </div>
@@ -285,6 +282,11 @@
                     <label class="form-label small fw-bold">Debilidad del Clan</label>
                     <input type="text" name="debilitat_clan" id="inp_debilitat_clan" class="form-control form-control-sm" placeholder="Maldición hereditaria del clan...">
                 </div>
+
+                <div class="mt-2">
+                    <label class="form-label small fw-bold">Experiencia gastada en</label>
+                    <textarea name="xp_gastada_en" rows="2" class="form-control form-control-sm" placeholder="Ej: Dominación 2 (12 XP), Mentor +1 (3 XP)..."></textarea>
+                </div>
             </div>
 
             <div class="col-12">
@@ -317,6 +319,22 @@
                     <button type="button" class="btn btn-sm btn-outline-light" id="btnAddDefecte">+ Añadir Defecto</button>
                 </div>
                 <div id="llistaDefectes"></div>
+            </div>
+        </div>
+    </div>
+    <!-- #endregion -->
+
+    <!-- #region 7b. OTROS RASGOS Y TRASTORNOS -->
+    <div class="card card-vampirol p-4 mb-4">
+        <h5 class="titol-seccio">Otros Rasgos y Trastornos</h5>
+        <div class="row g-4">
+            <div class="col-md-7">
+                <h6 class="small text-uppercase fw-bold mb-2" style="color: #c5a880;">Otros Rasgos</h6>
+                <div class="row g-2" id="contenidorAltresTrets"></div>
+            </div>
+            <div class="col-md-5">
+                <label class="form-label small fw-bold">Trastornos (uno por línea)</label>
+                <textarea name="trastorns" rows="5" class="form-control form-control-sm" placeholder="Ej: Megalomanía"></textarea>
             </div>
         </div>
     </div>
@@ -373,6 +391,18 @@
                 <input type="text" name="refugi_localitzacio" class="form-control form-control-sm" placeholder="Ej: Cripta bajo la iglesia de Santa Eulalia">
             </div>
             <div class="col-md-6">
+                <label class="form-label small fw-bold">Refugio (Descripción)</label>
+                <input type="text" name="refugi_descripcio" class="form-control form-control-sm">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label small fw-bold">Terrenos de alimentación</label>
+                <input type="text" name="terrenys_alimentacio" class="form-control form-control-sm">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label small fw-bold">Transporte</label>
+                <input type="text" name="transport" class="form-control form-control-sm">
+            </div>
+            <div class="col-md-6">
                 <label class="form-label small fw-bold">Equipo portado (un objeto por línea)</label>
                 <textarea name="equip_portat" rows="4" class="form-control form-control-sm" style="min-height: 98px;" placeholder="Daga de plata&#10;Sello lacrado del sire&#10;Capa de viaje"></textarea>
             </div>
@@ -393,6 +423,10 @@
                 <textarea name="historia" rows="4" class="form-control form-control-sm" placeholder="Vida mortal, el Abrazo y noches recientes..."></textarea>
             </div>
             <div class="col-md-4">
+                <label class="form-label small fw-bold">Objetivos</label>
+                <textarea name="objectius" rows="4" class="form-control form-control-sm"></textarea>
+            </div>
+            <div class="col-md-4">
                 <label class="form-label small fw-bold">Aliados, Contactos y Mentores (Detalle)</label>
                 <textarea name="aliats_detall" rows="4" class="form-control form-control-sm" placeholder="Nombres, lealtades e influencias..."></textarea>
             </div>
@@ -400,6 +434,14 @@
                 <label class="form-label small fw-bold">Descripción física y Rasgos</label>
                 <textarea name="descripcio_fisica" rows="4" class="form-control form-control-sm" placeholder="Porte, vestimenta, cicatrices..."></textarea>
             </div>
+            <div class="col-md-3"><label class="form-label small fw-bold">Fecha de nacimiento</label><input type="text" name="data_naixement" class="form-control form-control-sm"></div>
+            <div class="col-md-3"><label class="form-label small fw-bold">R.I.P.</label><input type="text" name="rip" class="form-control form-control-sm"></div>
+            <div class="col-md-3"><label class="form-label small fw-bold">Pelo</label><input type="text" name="cabell" class="form-control form-control-sm"></div>
+            <div class="col-md-3"><label class="form-label small fw-bold">Ojos</label><input type="text" name="ulls" class="form-control form-control-sm"></div>
+            <div class="col-md-3"><label class="form-label small fw-bold">Raza</label><input type="text" name="raca" class="form-control form-control-sm"></div>
+            <div class="col-md-3"><label class="form-label small fw-bold">Nacionalidad</label><input type="text" name="nacionalitat" class="form-control form-control-sm"></div>
+            <div class="col-md-3"><label class="form-label small fw-bold">Altura</label><input type="text" name="alcada" class="form-control form-control-sm"></div>
+            <div class="col-md-3"><label class="form-label small fw-bold">Peso</label><input type="text" name="pes" class="form-control form-control-sm"></div>
         </div>
     </div>
 
@@ -410,5 +452,11 @@
     <!-- #endregion -->
 </form>
 
-<script src="{% static 'js/ficha_v20.js' %}"></script>
+<script src="{% static 'js/ficha/01_dades.js' %}"></script>
+<script src="{% static 'js/ficha/02_boletes.js' %}"></script>
+<script src="{% static 'js/ficha/03_graelles.js' %}"></script>
+<script src="{% static 'js/ficha/04_dinamiques.js' %}"></script>
+<script src="{% static 'js/ficha/05_calcul.js' %}"></script>
+<script src="{% static 'js/ficha/06_carrega.js' %}"></script>
+<script src="{% static 'js/ficha/07_init.js' %}"></script>
 {% endblock %}
