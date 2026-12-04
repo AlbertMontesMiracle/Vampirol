@@ -1,0 +1,60 @@
+@startuml
+title Vampírol — Diagrama de casos d'ús (versió corregida)
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam packageStyle rectangle
+
+actor "Visitant" as V
+actor "Usuari autenticat" as U
+actor "Jugador\n(rol dins una campanya)" as J
+actor "Narrador\n(rol dins una campanya)" as N
+actor "Administrador\n(is_staff / superuser)" as A
+
+U <|-- J
+U <|-- N
+
+note right of U
+  El rol Narrador/Jugador NO és del compte:
+  s'assigna per campanya (MembreCampanya.rol).
+  Un mateix usuari pot ser Narrador en una
+  crònica i Jugador en una altra.
+end note
+
+rectangle "Vampírol" {
+  usecase "RF-01 Registrar-se" as UC1
+  usecase "RF-01 Iniciar / tancar sessió" as UC2
+  usecase "RF-03 Crear crònica\n(es converteix en Narrador)" as UC3
+  usecase "RF-03 Unir-se amb codi d'invitació\n(es converteix en Jugador)" as UC4
+  usecase "RF-04 Crear i editar la pròpia fitxa" as UC5
+  usecase "RF-04 Consultar fitxes de la coterie" as UC6
+  usecase "RF-04 Actualitzar la fitxa en partida\n(sang, voluntat, salut, XP)" as UC7
+  usecase "RF-06 Veure notes privades\n(pròpies)" as UC8
+  usecase "Editar fitxes de qualsevol jugador" as UC9
+  usecase "Veure notes privades de tots" as UC10
+  usecase "RF-05 Gestionar PNJ i bestiari\ni els seus secrets" as UC11
+  usecase "RF-07 Gestionar biblioteca de recursos" as UC12
+  usecase "Consultar PNJ i recursos públics" as UC13
+  usecase "RF-09 Accedir al panell d'administració" as UC14
+  usecase "Gestionar usuaris, cròniques i dades\n(Django Admin)" as UC15
+}
+
+V --> UC1
+V --> UC2
+U --> UC2
+U --> UC3
+U --> UC4
+J --> UC5
+J --> UC6
+J --> UC7
+J --> UC8
+J --> UC13
+N --> UC5
+N --> UC6
+N --> UC9
+N --> UC10
+N --> UC11
+N --> UC12
+N --> UC13
+A --> UC14
+UC14 ..> UC15 : <<include>>
+@enduml

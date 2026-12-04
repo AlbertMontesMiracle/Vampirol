@@ -55,6 +55,21 @@ h1, h2, h3, h4, h5, .navbar-brand, .titol-v20 {
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
 }
 
+/* Barra de puntos fija al hacer scroll en el formulario de la ficha */
+.barra-punts {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    background-color: var(--bg-targeta);
+    border: 1px solid var(--borde-sang);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+
+#avisosEstat {
+    max-height: 5.5rem;
+    overflow-y: auto;
+}
+
 .titol-seccio {
     color: var(--accent-or);
     border-bottom: 1px solid var(--borde-sang);

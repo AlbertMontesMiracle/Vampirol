@@ -188,6 +188,7 @@ def editar_personatge(request, campanya_id, personatge_id):
             return render(request, "core/crear_personatge.html", contexte)
 
         camps = camps_personatge(request.POST, clan, personatge.salut_armadura_json.get("salut"))
+        personatge.nom = nom
         personatge.clan = clan
         for clau, valor in camps.items():
             setattr(personatge, clau, valor)
