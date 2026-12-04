@@ -1,7 +1,7 @@
 import json
 
 from django.contrib.auth.models import User
-from django.test import TestCase
+from django.test import Client, TestCase
 from django.urls import reverse
 
 from .fitxa import camps_personatge, enter
@@ -240,6 +240,48 @@ class FitxaPersonatgeTests(TestCase):
         self.assertEqual(self.client.get(self.url("actualitzar_fitxa_sessio")).status_code, 405)
         self.pj.refresh_from_db()
         self.assertEqual(self.pj.xp_total, 0)
+
+
+class SeguretatTests(TestCase):
+    """Modul 4: proves de seguretat (injeccio SQL, XSS, CSRF, contrasenyes)."""
+
+    def setUp(self):
+        self.narrador = crear_usuari("narrador")
+        self.jugador = crear_usuari("jugador")
+        self.campanya = crear_campanya_amb_narrador(self.narrador)
+        unir_jugador(self.jugador, self.campanya)
+
+    def test_injeccio_sql_en_el_codi_d_invitacio_no_dona_acces(self):
+        estrany = crear_usuari("estrany")
+        self.client.force_login(estrany)
+        self.client.post(reverse("unirse_campanya"), {"codi_invitacio": "' OR '1'='1"})
+        self.assertFalse(MembreCampanya.objects.filter(usuari=estrany).exists())
+
+    def test_injeccio_sql_en_el_login_es_rebutja(self):
+        resposta = self.client.post(reverse("login"), {"username": "narrador' --", "password": "x"})
+        self.assertEqual(resposta.status_code, 200)
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_xss_el_nom_del_personatge_s_escapa(self):
+        pj = PersonatgePJ.objects.create(
+            campanya=self.campanya, jugador=self.jugador, nom="<script>alert(1)</script>", clan="Brujah",
+        )
+        self.client.force_login(self.narrador)
+        html = self.client.get(reverse("detall_personatge", args=[self.campanya.id, pj.id])).content.decode()
+        self.assertNotIn("<script>alert(1)</script>", html)
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", html)
+
+    def test_csrf_es_exigeix_en_les_peticions_post(self):
+        client = Client(enforce_csrf_checks=True)
+        client.force_login(self.jugador)
+        resposta = client.post(reverse("crear_campanya"), {"titol": "Sense token"})
+        self.assertEqual(resposta.status_code, 403)
+        self.assertFalse(Campanya.objects.filter(titol="Sense token").exists())
+
+    def test_les_contrasenyes_es_guarden_xifrades(self):
+        usuari = User.objects.get(username="narrador")
+        self.assertNotEqual(usuari.password, "Clau-Segura-123")
+        self.assertTrue(usuari.password.startswith(("pbkdf2_", "argon2", "bcrypt", "scrypt")))
 
 
 class UtilitatsTests(TestCase):
