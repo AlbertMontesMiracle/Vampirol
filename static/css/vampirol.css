@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+    --bg-fons: #111215;          /* Pizarra carbón oscuro (portada V20) */
+    --bg-targeta: #191b20;       /* Piedra oscura para paneles */
+    --bg-input: #121317;         /* Fondo hundido para campos */
+    --borde-sang: #7a1f1d;       /* Rojo sangre envejecido de las cenefas */
+    --borde-subtil: #2e3138;     /* Gris hierro apagado */
+    --accent-carmesi: #a82c28;   /* Carmesí oxidado */
+    --accent-or: #c5a880;        /* Oro envejecido / pergamino */
+    --text-pergami: #e6dfd3;     /* Blanco hueso / pergamino legible */
+    --text-suau: #9b968e;        /* Gris plata apagado */
+}
+
+body {
+    background-color: var(--bg-fons);
+    background-image: radial-gradient(circle at 50% 0%, #1d1f26 0%, #111215 70%);
+    color: var(--text-pergami);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, .navbar-brand, .titol-v20 {
+    font-family: 'Cinzel', Georgia, serif;
+    letter-spacing: 0.8px;
+}
+
+.navbar-vampirol {
+    background-color: #15171c;
+    border-bottom: 2px solid var(--borde-sang);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.navbar-brand {
+    color: var(--text-pergami) !important;
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.navbar-brand span {
+    color: var(--accent-carmesi);
+}
+
+.card-vampirol {
+    background-color: var(--bg-targeta);
+    border: 1px solid var(--borde-subtil);
+    border-top: 2px solid var(--borde-sang);
+    border-radius: 6px;
+    color: var(--text-pergami);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.titol-seccio {
+    color: var(--accent-or);
+    border-bottom: 1px solid var(--borde-sang);
+    padding-bottom: 0.45rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.btn-sang, .btn-vampirol {
+    background-color: var(--borde-sang);
+    border: 1px solid #9e2b28;
+    color: var(--text-pergami);
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-sang:hover, .btn-vampirol:hover {
+    background-color: var(--accent-carmesi);
+    border-color: var(--accent-or);
+    color: #ffffff;
+}
+
+.form-control, .form-select {
+    background-color: var(--bg-input) !important;
+    border-color: var(--borde-subtil) !important;
+    color: var(--text-pergami) !important;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--accent-or) !important;
+    box-shadow: 0 0 0 0.2rem rgba(197, 168, 128, 0.15) !important;
+}
+
+/* CÍRCULOS DE PUNTUACIÓN (ESTILO FICHA ORIGINAL V20) */
+.dots-group {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+    user-select: none;
+}
+
+.dot-v20 {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent-or);
+    background-color: transparent;
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.dot-v20:hover {
+    transform: scale(1.15);
+    border-color: #ffffff;
+}
+
+.dot-v20.actiu {
+    background-color: var(--accent-carmesi);
+    border-color: #d4423d;
+    box-shadow: 0 0 5px rgba(168, 44, 40, 0.6);
+}
+
+.dot-v20.readonly {
+    cursor: default;
+}
+
+.dot-v20.readonly:hover {
+    transform: none;
+}
+
+footer {
+    margin-top: auto;
+    background-color: #15171c;
+    border-top: 1px solid var(--borde-subtil);
+    color: var(--text-suau);
+}
+
+/* VARIANTES DE BOLITAS Y RESERVA DE SANGRE */
+.dot-v20.merit.actiu {
+    background-color: #3a7ca5;
+    border-color: #6ab0de;
+    box-shadow: 0 0 5px rgba(58, 124, 165, 0.7);
+}
+
+.dot-v20.bloquejat {
+    opacity: 0.25;
+    cursor: not-allowed;
+    border-color: #555;
+}
+
+.blood-box {
+    width: 17px;
+    height: 17px;
+    border: 1.5px solid var(--accent-or);
+    background-color: transparent;
+    cursor: pointer;
+    display: inline-block;
+    border-radius: 2px;
+    transition: background-color 0.15s ease;
+}
+
+.blood-box.plena {
+    background-color: var(--accent-carmesi);
+    border-color: #e04842;
+    box-shadow: 0 0 4px rgba(168, 44, 40, 0.7);
+}
+
+.blood-box.inactiva {
+    opacity: 0.2;
+    cursor: not-allowed;
+    border-color: #444;
+}

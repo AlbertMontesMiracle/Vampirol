@@ -1,0 +1,414 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- #region 0. ESTILOS DE FICHA V20 -->
+
+
+<!-- #region 1. CABECERA Y BARRA STICKY DE PUNTOS -->
+<div class="mb-3 d-flex justify-content-between align-items-center">
+    <a href="{% url 'detall_campanya' campanya.id %}" class="text-secondary text-decoration-none small">&larr; Volver a {{ campanya.titol }}</a>
+    <span class="badge bg-dark border border-secondary text-secondary">Vampiro: Edad Oscura 20º Aniversario</span>
+</div>
+
+<h2 class="mb-3 fw-bold" style="color: #e04842;">Crear Hoja de Personaje</h2>
+
+<div class="barra-punts rounded p-3 mb-4 shadow-sm">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <div class="form-check form-switch m-0">
+            <input class="form-check-input" type="checkbox" id="modeGuiat" checked>
+            <label class="form-check-label small fw-bold text-light" for="modeGuiat">
+                Creación guiada V20 (Prioridades 7/5/3 · 13/9/5 · 4 Disc. · 5 Trasf. · 7 Virt. · 15 Grat.)
+            </label>
+        </div>
+        <div id="avisLimit" class="small text-warning fw-bold d-none"></div>
+    </div>
+    <div class="d-flex flex-wrap gap-2 small">
+        <span class="badge bg-dark border border-secondary" id="badgeAtributs">Atributos: 0/0/0 (7/5/3)</span>
+        <span class="badge bg-dark border border-secondary" id="badgeHabilitats">Habilidades: 0/0/0 (13/9/5)</span>
+        <span class="badge bg-dark border border-secondary" id="badgeDisciplines">Disciplinas: 0/4</span>
+        <span class="badge bg-dark border border-secondary" id="badgeRerefons">Trasfondos: 0/5</span>
+        <span class="badge bg-dark border border-secondary" id="badgeVirtuts">Virtudes: 0/7</span>
+        <span class="badge bg-danger" id="badgeGratuits">Puntos Gratuitos: 15</span>
+    </div>
+</div>
+<!-- #endregion -->
+
+<form method="POST" id="formPersonatge">
+    {% csrf_token %}
+    <input type="hidden" name="disciplines_json" id="disciplines_json" value="{}">
+    <input type="hidden" name="sendes_json" id="sendes_json" value="{}">
+    <input type="hidden" name="rituals_json" id="rituals_json" value="[]">
+    <input type="hidden" name="rerefons_json" id="rerefons_json" value="{}">
+    <input type="hidden" name="merits_json" id="merits_json" value="[]">
+    <input type="hidden" name="defectes_json" id="defectes_json" value="[]">
+    <input type="hidden" name="armes_json" id="armes_json" value="[]">
+
+    <!-- #region 2. IDENTIDAD DEL CAINITA -->
+    <div class="card card-vampirol p-4 mb-4">
+        <h5 class="titol-seccio">1. Identidad del Cainita</h5>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label small fw-bold">Nombre del personaje *</label>
+                <input type="text" name="nom" class="form-control" required placeholder="Ej: Rodrigo de Vivar">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-bold">Naturaleza</label>
+                <input type="hidden" name="naturalesa" id="inp_naturalesa_final" value="">
+                <select id="selectNaturalesa" class="form-select"></select>
+                <input type="text" id="inp_naturalesa_custom" class="form-control form-control-sm mt-2 d-none" placeholder="Escribe tu Naturaleza personalizada...">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-bold">Conducta</label>
+                <input type="hidden" name="conducta" id="inp_conducta_final" value="">
+                <select id="selectConducta" class="form-select"></select>
+                <input type="text" id="inp_conducta_custom" class="form-control form-control-sm mt-2 d-none" placeholder="Escribe tu Conducta personalizada...">
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label small fw-bold">Clan / Línea de Sangre *</label>
+                <select name="clan" id="selectClan" class="form-select">
+                    <optgroup label="Altos Clanes">
+                        <option value="Brujah">Brujah</option>
+                        <option value="Capadocio">Capadocio</option>
+                        <option value="Lasombra">Lasombra</option>
+                        <option value="Toreador">Toreador</option>
+                        <option value="Tzimisce">Tzimisce</option>
+                        <option value="Ventrue" selected>Ventrue</option>
+                    </optgroup>
+                    <optgroup label="Bajos Clanes">
+                        <option value="Assamita">Assamita</option>
+                        <option value="Gangrel">Gangrel</option>
+                        <option value="Malkavian">Malkavian</option>
+                        <option value="Nosferatu">Nosferatu (Apariencia 0)</option>
+                        <option value="Ravnos">Ravnos</option>
+                        <option value="Seguidores de Set">Seguidores de Set</option>
+                        <option value="Tremere">Tremere</option>
+                    </optgroup>
+                    <optgroup label="Líneas de Sangre y Sin Clan">
+                        <option value="Caitiff">Caitiff</option>
+                        <option value="Baali">Baali</option>
+                        <option value="Gárgola">Gárgola</option>
+                        <option value="Giovanni">Giovanni</option>
+                        <option value="Lamia">Lamia</option>
+                        <option value="Lhiannan">Lhiannan</option>
+                        <option value="Salubri">Salubri</option>
+                        <option value="Samedi">Samedi</option>
+                        <option value="Verdaderos Brujah">Verdaderos Brujah</option>
+                    </optgroup>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-bold">Generación</label>
+                <select name="generacio" id="selectGeneracio" class="form-select">
+                    <option value="7">7ª</option>
+                    <option value="8">8ª</option>
+                    <option value="9">9ª</option>
+                    <option value="10">10ª</option>
+                    <option value="11">11ª</option>
+                    <option value="12" selected>12ª (Base)</option>
+                    <option value="13">13ª</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-bold">Sire</label>
+                <input type="text" name="sire" class="form-control" placeholder="Nombre de su creador">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-bold">Concepto</label>
+                <input type="text" name="concepte" class="form-control" placeholder="Ej: Caballero cruzado">
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label small fw-bold">Edad (Solo números)</label>
+                <input type="number" name="edat" id="inp_edat" class="form-control form-control-sm" min="0" max="9999" step="1" inputmode="numeric" pattern="[0-9]*" placeholder="Ej: 28">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-bold">Edad aparente</label>
+                <input type="text" name="edat_aparent" class="form-control form-control-sm" placeholder="Ej: Finales de los 20">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-bold">Sexo</label>
+                <input type="text" name="sexe" class="form-control form-control-sm" placeholder="Ej: Hombre / Mujer">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-bold">Cabello y Ojos</label>
+                <input type="text" name="cabell_ulls" class="form-control form-control-sm" placeholder="Ej: Castaño / Grises">
+            </div>
+        </div>
+    </div>
+    <!-- #endregion -->
+
+    <!-- #region 3. ATRIBUTOS -->
+    <div class="card card-vampirol p-4 mb-4">
+        <div class="d-flex justify-content-between align-items-center titol-seccio">
+            <h5 class="mb-0">2. Atributos (1 punto gratuito base · Repartir 7 / 5 / 3)</h5>
+            <span class="small text-secondary" id="infoAtributs">Físicos: 0 · Sociales: 0 · Mentales: 0</span>
+        </div>
+        <div class="row g-4" id="contenidorAtributs"></div>
+    </div>
+    <!-- #endregion -->
+
+    <!-- #region 4. HABILIDADES -->
+    <div class="card card-vampirol p-4 mb-4">
+        <div class="d-flex justify-content-between align-items-center titol-seccio">
+            <h5 class="mb-0">3. Habilidades (Repartir 13 / 9 / 5 · Máx. 3 con puntos base)</h5>
+            <span class="small text-secondary" id="infoHabilitats">Talentos: 0 · Técnicas: 0 · Conocimientos: 0</span>
+        </div>
+        <div class="row g-4" id="contenidorHabilitats"></div>
+    </div>
+    <!-- #endregion -->
+
+    <!-- #region 5. VENTAJAS (DISCIPLINAS, SENDAS, RITUALES, TRASFONDOS, VIRTUDES) -->
+    <div class="card card-vampirol p-4 mb-4">
+        <h5 class="titol-seccio">4. Ventajas</h5>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="small text-uppercase fw-bold mb-0" style="color: #c5a880;">Disciplinas (4 pts)</h6>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="btnAddDisciplina">+ Añadir</button>
+                </div>
+                <div id="llistaDisciplines"></div>
+
+                <div class="mt-3 pt-2 border-top border-secondary border-opacity-25">
+                    <button type="button" class="btn btn-sm btn-outline-secondary w-100" id="btnToggleMagia">
+                        + Mostrar Sendas y Rituales (Taumaturgia / Nigromancia / Otros)
+                    </button>
+                    <div id="blocSendesRituals" class="d-none mt-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h6 class="small text-uppercase fw-bold mb-0" style="color: #c5a880;">Sendas (4 grat./círculo)</h6>
+                            <button type="button" class="btn btn-sm btn-outline-light" id="btnAddSenda">+ Senda</button>
+                        </div>
+                        <div id="llistaSendes" class="mb-3"></div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h6 class="small text-uppercase fw-bold mb-0" style="color: #c5a880;">Rituales (1 grat./nivel)</h6>
+                            <button type="button" class="btn btn-sm btn-outline-light" id="btnAddRitual">+ Ritual</button>
+                        </div>
+                        <div id="llistaRituals"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="small text-uppercase fw-bold mb-0" style="color: #c5a880;">Trasfondos (5 pts)</h6>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="btnAddRerefons">+ Añadir</button>
+                </div>
+                <div id="llistaRerefons"></div>
+            </div>
+
+            <div class="col-md-4">
+                <h6 class="small text-uppercase fw-bold mb-2" style="color: #c5a880;">Virtudes (1 base + 7 pts)</h6>
+                <div id="contenidorVirtuts"></div>
+            </div>
+        </div>
+    </div>
+    <!-- #endregion -->
+
+    <!-- #region 6. CAMINO, VOLUNTAD, RESERVA DE SANGRE Y EXPERIENCIA -->
+    <div class="card card-vampirol p-4 mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center titol-seccio">
+            <h5 class="mb-0">5. Camino, Voluntad, Reserva de Sangre y Experiencia</h5>
+            <span class="small text-secondary" id="infoDerivatsVirtuts"></span>
+        </div>
+        <div class="alert alert-dark border-secondary py-2 px-3 small text-secondary mb-3">
+            <strong class="text-light">Coste en Puntos Gratuitos (15 base + Defectos hasta +7):</strong>
+            Atributo <strong>5</strong> · Habilidad <strong>2</strong> · Disciplina <strong>7</strong> · Senda <strong>4</strong> · Ritual <strong>1/nivel</strong> · Trasfondo <strong>1</strong> · Virtud <strong>2</strong> · Camino <strong>2</strong> · Fuerza de Voluntad <strong>1</strong>.
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <label class="form-label small fw-bold">Camino y Senda</label>
+                <select name="cami" class="form-select mb-2">
+                    <optgroup label="Camino de la Humanidad">
+                        <option value="Camino de la Humanidad" selected>Camino de la Humanidad</option>
+                    </optgroup>
+                    <optgroup label="Camino de la Bestia">
+                        <option value="Camino de la Bestia">Camino de la Bestia (Base)</option>
+                        <option value="Camino de la Bestia — Senda de la Fiera">Camino de la Bestia — Senda de la Fiera</option>
+                        <option value="Camino de la Bestia — Senda del Depredador">Camino de la Bestia — Senda del Depredador</option>
+                    </optgroup>
+                    <optgroup label="Camino del Cielo">
+                        <option value="Camino del Cielo">Camino del Cielo (Base)</option>
+                        <option value="Camino del Cielo — Senda de la Devoción">Camino del Cielo — Senda de la Devoción</option>
+                        <option value="Camino del Cielo — Senda de la Retribución">Camino del Cielo — Senda de la Retribución</option>
+                        <option value="Camino del Cielo — Senda de la Penitencia">Camino del Cielo — Senda de la Penitencia</option>
+                    </optgroup>
+                    <optgroup label="Camino de los Reyes">
+                        <option value="Camino de los Reyes">Camino de los Reyes (Base)</option>
+                        <option value="Camino de los Reyes — Senda del Honor">Camino de los Reyes — Senda del Honor</option>
+                        <option value="Camino de los Reyes — Senda del Tirano">Camino de los Reyes — Senda del Tirano</option>
+                        <option value="Camino de los Reyes — Senda del Visir">Camino de los Reyes — Senda del Visir</option>
+                    </optgroup>
+                    <optgroup label="Camino del Pecado">
+                        <option value="Camino del Pecado">Camino del Pecado (Base)</option>
+                        <option value="Camino del Pecado — Senda del Placer">Camino del Pecado — Senda del Placer</option>
+                        <option value="Camino del Pecado — Senda del Diablo">Camino del Pecado — Senda del Diablo</option>
+                        <option value="Camino del Pecado — Senda de la Crueldad">Camino del Pecado — Senda de la Crueldad</option>
+                    </optgroup>
+                    <optgroup label="Otros Caminos">
+                        <option value="Camino de los Huesos">Camino de los Huesos</option>
+                        <option value="Camino de la Sangre">Camino de la Sangre</option>
+                        <option value="Camino de la Noche">Camino de la Noche</option>
+                        <option value="Camino de la Paradoja">Camino de la Paradoja</option>
+                        <option value="Camino de la Metamorfosis">Camino de la Metamorfosis</option>
+                        <option value="Camino de Tifón">Camino de Tifón</option>
+                    </optgroup>
+                </select>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small fw-bold">Puntuación de Camino (base Conciencia + Autocontrol · extra 2 grat.):</span>
+                    <input type="hidden" name="puntuacio_cami" id="inp_puntuacio_cami" value="2">
+                    <div class="dots-group" id="dots_cami"></div>
+                </div>
+                <input type="text" name="aura" class="form-control form-control-sm" placeholder="Aura y modificador (Ej: Dominación -1)">
+            </div>
+
+            <div class="col-md-6">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small fw-bold">Fuerza de Voluntad (base Coraje · extra 1 grat. hasta 10):</span>
+                    <input type="hidden" name="forca_voluntat" id="inp_forca_voluntat" value="1">
+                    <div class="dots-group" id="dots_voluntat"></div>
+                </div>
+
+                <div class="row g-2 mt-2">
+                    <div class="col-6">
+                        <label class="form-label small fw-bold">Experiencia Total (XP)</label>
+                        <input type="number" name="xp_total" value="0" min="0" class="form-control form-control-sm">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small fw-bold">Experiencia Gastada</label>
+                        <input type="number" name="xp_gastada" value="0" min="0" class="form-control form-control-sm">
+                    </div>
+                </div>
+
+                <div class="mt-2">
+                    <label class="form-label small fw-bold">Debilidad del Clan</label>
+                    <input type="text" name="debilitat_clan" id="inp_debilitat_clan" class="form-control form-control-sm" placeholder="Maldición hereditaria del clan...">
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <label class="form-label small fw-bold mb-0">Reserva de Sangre (Casillas activas según Generación · Clic para gastar/recuperar)</label>
+                    <span class="small text-secondary" id="infoSang">11 / 11 puntos de sangre</span>
+                </div>
+                <input type="hidden" name="reserva_sang_max" id="inp_sang_max" value="11">
+                <input type="hidden" name="reserva_sang_actual" id="inp_sang_actual" value="11">
+                <div class="d-flex flex-wrap gap-1 p-2 rounded border border-secondary bg-dark" id="graellaSang"></div>
+            </div>
+        </div>
+    </div>
+    <!-- #endregion -->
+
+    <!-- #region 7. MÉRITOS Y DEFECTOS -->
+    <div class="card card-vampirol p-4 mb-4">
+        <h5 class="titol-seccio">6. Méritos y Defectos (Manual VEO20 · Defectos máx. +7 pts)</h5>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="small text-uppercase fw-bold mb-0" style="color: #6ab0de;">Méritos (Restan Puntos Gratuitos)</h6>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="btnAddMerit">+ Añadir Mérito</button>
+                </div>
+                <div id="llistaMerits"></div>
+            </div>
+            <div class="col-md-6">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="small text-uppercase fw-bold mb-0" style="color: #e04842;">Defectos (Suman hasta +7 pts)</h6>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="btnAddDefecte">+ Añadir Defecto</button>
+                </div>
+                <div id="llistaDefectes"></div>
+            </div>
+        </div>
+    </div>
+    <!-- #endregion -->
+
+    <!-- #region 8. COMBATE, ARMADURA, MONEDAS Y POSESIONES -->
+    <div class="card card-vampirol p-4 mb-4">
+        <h5 class="titol-seccio">7. Combate, Armadura, Monedas y Posesiones</h5>
+        <div class="row g-3 mb-3">
+            <div class="col-md-3">
+                <label class="form-label small fw-bold">Clase de Armadura</label>
+                <input type="text" name="armadura_classe" class="form-control form-control-sm" placeholder="Ej: Cota de malla">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-bold">Protección</label>
+                <input type="number" name="armadura_valor" value="0" min="0" max="10" class="form-control form-control-sm">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-bold">Penalización</label>
+                <input type="number" name="armadura_penalitzacio" value="0" min="0" max="5" class="form-control form-control-sm">
+            </div>
+            <div class="col-md-5">
+                <label class="form-label small fw-bold">Descripción de la armadura</label>
+                <input type="text" name="armadura_descripcio" class="form-control form-control-sm" placeholder="Ej: Camisote reforzado bajo túnica">
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h6 class="small text-uppercase fw-bold mb-0" style="color: #c5a880;">Armas</h6>
+                <button type="button" class="btn btn-sm btn-outline-light" id="btnAddArma">+ Añadir Arma</button>
+            </div>
+            <div id="armesVacio" class="text-secondary small fst-italic py-2 px-3 rounded border border-secondary border-opacity-25 bg-dark mb-2">
+                No hay armas añadidas por defecto. Pulsa <strong>+ Añadir Arma</strong> si deseas registrar alguna.
+            </div>
+            <div id="llistaArmes"></div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-2">
+                <label class="form-label small fw-bold">Oro</label>
+                <input type="number" name="monedes_or" value="0" min="0" class="form-control form-control-sm">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-bold">Plata</label>
+                <input type="number" name="monedes_plata" value="0" min="0" class="form-control form-control-sm">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-bold">Cobre</label>
+                <input type="number" name="monedes_coure" value="0" min="0" class="form-control form-control-sm">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label small fw-bold">Refugio (Localización)</label>
+                <input type="text" name="refugi_localitzacio" class="form-control form-control-sm" placeholder="Ej: Cripta bajo la iglesia de Santa Eulalia">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label small fw-bold">Equipo portado (un objeto por línea)</label>
+                <textarea name="equip_portat" rows="4" class="form-control form-control-sm" style="min-height: 98px;" placeholder="Daga de plata&#10;Sello lacrado del sire&#10;Capa de viaje"></textarea>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label small fw-bold">Posesiones y equipo permanente (un objeto por línea)</label>
+                <textarea name="equip_permanent" rows="4" class="form-control form-control-sm" style="min-height: 98px;" placeholder="Caballo de guerra&#10;Cofre con manuscritos"></textarea>
+            </div>
+        </div>
+    </div>
+    <!-- #endregion -->
+
+    <!-- #region 9. TRASFONDO NARRATIVO Y BOTONES -->
+    <div class="card card-vampirol p-4 mb-4">
+        <h5 class="titol-seccio">8. Historia, Vínculos y Descripción</h5>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label small fw-bold">Preludio e Historia</label>
+                <textarea name="historia" rows="4" class="form-control form-control-sm" placeholder="Vida mortal, el Abrazo y noches recientes..."></textarea>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-bold">Aliados, Contactos y Mentores (Detalle)</label>
+                <textarea name="aliats_detall" rows="4" class="form-control form-control-sm" placeholder="Nombres, lealtades e influencias..."></textarea>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-bold">Descripción física y Rasgos</label>
+                <textarea name="descripcio_fisica" rows="4" class="form-control form-control-sm" placeholder="Porte, vestimenta, cicatrices..."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end gap-2 mb-5">
+        <a href="{% url 'detall_campanya' campanya.id %}" class="btn btn-outline-secondary">Cancelar</a>
+        <button type="submit" class="btn btn-danger px-4 fw-bold">Guardar Hoja de Personaje</button>
+    </div>
+    <!-- #endregion -->
+</form>
+
+<script src="{% static 'js/ficha_v20.js' %}"></script>
+{% endblock %}
