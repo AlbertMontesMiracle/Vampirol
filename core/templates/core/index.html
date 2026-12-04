@@ -1,0 +1,16 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="card card-vampirol p-5 text-center shadow">
+    <h1 class="display-5 fw-bold mb-3" style="color: #e6dfd3;">Benvingut a Vampírol</h1>
+    <p class="lead mb-4">
+        Centralitza les fitxes de personatge, els secrets del Narrador, el bestiari i els recursos de la teva crònica de <em>Vampiro: Edad Oscura</em> en un sol lloc.
+    </p>
+    <div class="d-flex justify-content-center gap-3">
+        <a href="{% url 'llista_campanyes' %}" class="btn btn-sang btn-lg">Començar una crònica</a>
+        {% if user.is_staff %}
+            <a href="/admin/" class="btn btn-outline-secondary btn-lg">Panell Admin</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
