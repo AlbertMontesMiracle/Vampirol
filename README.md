@@ -18,8 +18,9 @@ Pendent: galeria de PNJ i bestiari (`PnjBestiari`) i biblioteca de recursos (`Re
 
 ## Tecnologia
 
-- Python 3.13 i Django 6.1
-- SQLite per desenvolupar i per a les proves; MariaDB/MySQL opcional
+- Python 3.12 o superior (desenvolupat amb 3.13) i Django 6.1
+- SQLite per desenvolupar i per a les proves; MariaDB 10.11 en producció
+- Apache amb `mod_wsgi` en producció
 - Bootstrap 5.3 i JavaScript sense frameworks (mòduls a `static/js/`)
 - Pillow per a les imatges
 
@@ -49,7 +50,7 @@ L'aplicació queda a http://127.0.0.1:8000/ i el panell d'administració a `/adm
 python manage.py test core
 ```
 
-La suite cobreix autenticació, cròniques i rols, permisos de fitxa, desat de partida, utilitats de validació i seguretat (injecció SQL, XSS, CSRF i contrasenyes xifrades).
+La suite té 32 proves i cobreix autenticació, cròniques i rols, permisos de fitxa, desat de partida, utilitats de validació i seguretat (injecció SQL, XSS, CSRF i contrasenyes xifrades). També passen sobre MariaDB a l'entorn desplegat.
 
 ## Configuració
 
@@ -64,13 +65,30 @@ Per defecte funciona en mode desenvolupament. Per a producció es configura amb 
 | `DB_ENGINE` | `mysql` per usar MariaDB/MySQL |
 | `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT` | Connexió a la base de dades |
 
-Per usar MariaDB cal instal·lar `mysqlclient` (comentat a `requirements.txt`).
+Per usar MariaDB cal instal·lar `mysqlclient` (comentat a `requirements.txt`; a Linux calen també `libmariadb-dev`, `pkg-config` i `build-essential`).
+
+A producció, `config/wsgi.py` carrega les variables d'un fitxer fora del repositori: `/etc/vampirol/vampirol.env` (o la ruta indicada a `VAMPIROL_ENV_FILE`), amb línies `CLAU=valor`. Apache no passa variables d'entorn a Python, per això es fa així. Aquest fitxer no ha d'entrar mai al repositori.
 
 Fitxers estàtics en producció:
 
 ```bash
 python manage.py collectstatic
 ```
+
+## Desplegament
+
+L'entorn de preproducció són dues màquines virtuals de VirtualBox amb Ubuntu Server 24.04 LTS en una xarxa només d'amfitrió:
+
+| | VM web | VM base de dades |
+|---|---|---|
+| IP | 192.168.56.101 | 192.168.56.102 |
+| Programari | Apache 2.4 amb `mod_wsgi`, Python 3.12, Django | MariaDB 10.11 |
+| Ports (UFW) | 22, 80, 443 | 22 i 3306 només des de la VM web |
+
+- L'aplicació es serveix per HTTPS a `https://vampirol.local` amb un certificat autofirmat (cal afegir `192.168.56.101  vampirol.local` al fitxer `hosts` del client). El port 80 redirigeix al 443.
+- La base de dades `vampirol_db` té un usuari dedicat que només pot connectar-se des de la VM web.
+- Codi a `/srv/vampirol/app`, entorn virtual a `/srv/vampirol/venv` i VirtualHost a `/etc/apache2/sites-available/vampirol.conf`.
+- Per actualitzar: `git pull`, `python manage.py migrate`, `python manage.py collectstatic` i `sudo systemctl reload apache2`.
 
 ## Estructura
 
