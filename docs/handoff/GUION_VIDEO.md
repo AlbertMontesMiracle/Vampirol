@@ -1,5 +1,7 @@
 # Guió del vídeo de demostració i defensa (màxim 10 min, objectiu 9:00)
 
+> **Actualització:** el vídeo ha de seguir també la "Guia per a l'elaboració de la Presentació del Projecte" de Moodle (11 apartats: portada, introducció, objectius, descripció, procés de treball, dificultats i solucions, resultats, conclusions, millores, agraïments i preguntes). Per això s'ha fet la presentació `docs/entregues/Entrega_4/Presentacio_Vampirol.pptx` (13 diapositives, amb la locució i els temps a les notes de l'orador, ~9:25). **El vídeo combina les diapositives amb la demostració en directe** d'aquest guió (diapositiva 8, ~2:40) i la infraestructura (diapositiva 9). La guia diu "durada ideal 20-30 min", però l'enunciat de l'entrega final diu **màxim 10 minuts**: es pren el màxim de 10 minuts (confirmar amb el tutor si hi ha dubte). El guió de sota detalla què mostrar durant la demo.
+
 > Entrega final (10/12/2026, 23:55): vídeo .mp4 de **màxim 10 minuts** amb la presentació clara de l'aplicació (funcionalitats, disseny, ús) i la defensa del projecte (procés, decisions tècniques, conclusions). Ha de ser concís, professional i ben editat, com si fos una presentació davant d'un client o tribunal. Calcula uns 130 paraules per minut.
 
 ## Preparació abans de gravar
