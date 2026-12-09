@@ -10,7 +10,16 @@
 
 ---
 
-> Estado a 2026-12-09 (madrugada). Quedan hoy (9/12) y mañana (10/12). Orden por prioridad. Lee antes `CONTEXTO_PARA_IA.md` (reglas de trabajo, estado, infraestructura).
+## ACTUALIZACIÓN 09/12 (tarde): guía de presentación y PowerPoint
+
+- Moodle trae una **"Guia per a l'elaboració de la Presentació del Projecte"** con 11 apartados: 1 Portada, 2 Introducció, 3 Objectius, 4 Descripció del projecte, 5 Procés de treball, 6 Dificultats i solucions, 7 Resultats, 8 Conclusions i aprenentatges, 9 Millores i ampliacions, 10 Agraïments (opcional), 11 Torn de preguntes. Pide poco texto por diapositiva, imágenes/capturas, misma paleta, y practicar antes. Indica "durada ideal 20-30 min", **pero el enunciado de la entrega final dice vídeo de máximo 10 min en .mp4**. Se ha tomado el **máximo de 10 min** (más restrictivo y específico). **Confirmar con el tutor (Carles Canals) si hay duda.**
+- **Hecho:** `docs/entregues/Entrega_4/Presentacio_Vampirol.pptx` (13 diapositivas en catalán, paleta oscura del proyecto, **notas del orador con la locución y los tiempos** en cada diapositiva, total ~9:25). La diapositiva 8 ("Demostració") es un separador: en el vídeo se muestra la pantalla grabada de la app (~2:40). Hay marcadores `[...]` con recuadro discontinuo para la captura de la fitxa (diapositiva 4) y la pantalla de la demo (diapositiva 8), y un texto entre corchetes en Agraïments. **No se ha podido previsualizar** (no hay PowerPoint/LibreOffice en la máquina de la IA): revisar el aspecto en PowerPoint y retocar si algún texto se sale.
+- **Pendiente:** ensayar con cronómetro (≤ 10:00), insertar capturas, decidir qué se dice sobre usabilidad según lo que se haga de verdad, grabar el vídeo con la presentación + demo en directo y exportar a `.mp4`. El guion detallado de la demo sigue en `GUION_VIDEO.md`.
+- Generador (fuera del repo): `C:\Users\albert.montes\AppData\Local\Temp\pdfx\gen_pptx.js` (pptxgenjs).
+
+---
+
+> Estado a 2026-12-09. Quedan hoy (9/12) y mañana (10/12). Orden por prioridad. Lee antes `CONTEXTO_PARA_IA.md` (reglas de trabajo, estado, infraestructura).
 
 Criterio de aceptación global: **documentación completa hasta el punto 14 + vídeo .mp4 ≤ 10 min**, sin incoherencias (el profesor señaló dos), y todo lo declarado debe ser verdad.
 
