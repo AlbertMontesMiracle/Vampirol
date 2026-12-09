@@ -1,5 +1,15 @@
 # Pendiente para la entrega final (jueves 10/12/2026, 23:55)
 
+## ACTUALIZACIÓN 09/12 (tarde): estado del Word maestro
+
+- **Fichero maestro:** `docs/entregues/Entrega_4/Documentacio_Vampirol_dark_Albert_Montes.docx`. Era una copia idéntica (mismo hash) del docx entregado el 04/12 (`Entrega_3`); la carpeta `Entrega_4` es la de la entrega final. Se ha editado **en el sitio** y **todo lo añadido o cambiado está resaltado en amarillo**. El PDF de `Entrega_4` es el antiguo (copia de la 3ª parte): hay que **regenerarlo desde Word** al final.
+- **Ya hecho en el docx:** portada (título "Documentació Final del Projecte (Punts 1 a 16...)" y fecha 10/12); duplicado en 3.4 corregido; 5.1 marcado (horas); 7.2 (Django 6.1), 7.3 (python-dotenv no usada) y 7.4 (OpenSSL autofirmado) alineados con la realidad; 9.4 con la tabla 18 actualizada, subsección "Desplegament realitzat" y párrafo de cierre; 10.1 (preproducción y entorno, 32/32 en 64,7 s); 10.6 con la tabla 22 resuelta (5 pruebas "Correcta", 2 por confirmar); 10.7 con la tabla 24 convertida en **marcadores** (ver abajo); apartado 11 con horas/costes marcados y nota de unificación; apartado 12 con la tabla 30 actualizada (T9, T14, T15, T17-T21, T23-T25), notas y desviaciones; **nuevas secciones 13 (conclusiones y opinión personal), 14 (evolución), 15 (bibliografía) y 16 (annexos: manual de usuario, de configuración, de mantenimiento y captures A.1-A.7)**. Se ha activado `updateFields` en `settings.xml`: **al abrir en Word, aceptar "actualizar campos"** para regenerar el índice con los nuevos apartados.
+- **Tabla 24 (usabilidad):** el docx entregado el 04/12 traía a "Pitter (Aren)" y "Natalia (Aura)" con tiempos y valoraciones, pero el usuario confirmó que **no se habían hecho pruebas reales**. Por honestidad se sustituyeron por marcadores amarillos. Si el usuario hace las pruebas hoy, debe rellenar la tabla con datos reales (o dejar la simulación declarada).
+- **Marcadores amarillos que quedan por rellenar el usuario (buscar el resaltado):** hores reals definitives (Taules 26, 27, 28, 30, apartado 5.1 y 11); resultados reales de usabilitat (10.7, T17 de la Taula 30, 12.3); T18/T23-T25 y fechas "[data]" de la Taula 30 y de las figuras 22/23; imágenes actualizadas del Roadmap/Kanban (12.4); 13.3 opinión personal; 15.3 (verificar año/editorial de la edición del juego); 10.6 filas "Recorregut complet" y "Fitxers estàtics"; capturas A.1-A.7 del annex 16.4; T14/T15 (estado final). Decisión pendiente sobre T15 ("Completada en gran part").
+- **Cómo se parcheó:** script Node (JSZip) `C:\Users\albert.montes\AppData\Local\Temp\pdfx\final.js`, que lee una copia limpia `base_entrega4.docx` y escribe el docx del repo; fuera del repo, puede perderse. Para nuevas ediciones, seguir la técnica descrita en `CONTEXTO_PARA_IA.md` (sección 4).
+
+---
+
 > Estado a 2026-12-09 (madrugada). Quedan hoy (9/12) y mañana (10/12). Orden por prioridad. Lee antes `CONTEXTO_PARA_IA.md` (reglas de trabajo, estado, infraestructura).
 
 Criterio de aceptación global: **documentación completa hasta el punto 14 + vídeo .mp4 ≤ 10 min**, sin incoherencias (el profesor señaló dos), y todo lo declarado debe ser verdad.
