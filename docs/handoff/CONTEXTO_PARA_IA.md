@@ -97,7 +97,7 @@ Flujo: ramas de funcionalidad → PR → el usuario fusiona. Pull requests relev
 ### Cómo se empuja (importante)
 - Las credenciales de la cuenta de trabajo del usuario dan **403** al hacer push. Se resolvió con un **token personal** pasado como cabecera: `git -c credential.helper= -c "http.extraheader=AUTHORIZATION: basic <base64 de x-access-token:TOKEN>" push -u origin <rama>`, desde un script temporal que se borra después.
 - Las PRs se crean por la API REST (`POST /repos/AlbertMontesMiracle/Vampirol/pulls`).
-- **El token no tiene el permiso `workflow`**: GitHub rechaza subir ficheros de `.github/workflows/`. Por eso el workflow de CI (`ci.yml`) **no se pudo subir**. El usuario debe crearlo desde la web de GitHub (Add file → Create new file) o con su sesión personal de VS Code. Contenido recomendado: checkout, `setup-python 3.13`, `pip install -r requirements.txt`, `manage.py check`, `makemigrations --check --dry-run`, `manage.py test core`.
+- **El token no tiene el permiso `workflow`**: GitHub rechaza subir ficheros de `.github/workflows/`. Por eso la IA no pudo subir el workflow de CI. **Estado a 09/12:** el usuario lo subió por la web, pero quedó en la **raíz** del repo como `ci.yml` ("Add files via upload"), donde GitHub Actions **no lo ejecuta**. Debe estar en `.github/workflows/ci.yml`. El usuario puede moverlo desde la web: abrir `ci.yml` → lápiz (Edit) → cambiar el nombre del fichero a `.github/workflows/ci.yml` → Commit. El contenido es correcto (checkout, `setup-python 3.13` con caché pip, `pip install -r requirements.txt`, `manage.py check`, `makemigrations --check --dry-run`, `manage.py test core`); se verificó en local que `check` y `makemigrations --check` pasan.
 - **El token no puede leer GitHub Projects** (GraphQL: "Resource not accessible by personal access token"). Por eso el estado del tablero no se puede consultar por API; hay que pedir capturas.
 - Windows: usar `npm.cmd` (la política de ejecución bloquea `npm`); el terminal de VS Code puede tener el PATH desactualizado.
 
@@ -174,14 +174,16 @@ El usuario hizo capturas de cada una. Recomendado: **instantánea de ambas VMs**
 
 **Pendiente (resumen; detalle completo y casillas en `PENDIENTE.md`):**
 
-1. **Preguntas al usuario (bloquean la documentación):**
-   - ¿Hubo pruebas de usabilidad reales? Resolver la incoherencia del profesor (10.7 vs texto/cronograma). **No inventar resultados.**
-   - Confirmar las horas reales y **unificar horas y costes** en planificación (apartado 4), costes (apartado 11) y estimación real (tabla 12.2).
-   - Confirmar qué fichero Word es el maestro y qué son exactamente los puntos 13 y 14 del guion de Moodle.
+1. **Respuestas del usuario (09/12):**
+   - **Pruebas de usabilidad con personas reales: NO se han hecho; intentará hacerlas.** El guion oficial (ver abajo) admite "simulació de proves amb usuaris o amb aplicacions que simulin usuaris", así que una simulación declarada como tal es válida. Resolver la incoherencia del profesor: o bien (a) se hacen 2–3 pruebas reales y se documentan tal cual, o bien (b) la tabla y el texto dicen claramente que es una simulación y no hay participantes reales. **No inventar participantes ni resultados.**
+   - **Horas reales definitivas: "se definirán más adelante".** Hasta entonces no tocar cifras; cuando las dé, **unificar horas y costes** en planificación (apartado 4), costes (apartado 11) y estimación real (tabla 12.2).
+   - Fichero Word maestro: confirmar con el usuario (probable `docs/entregues/Entrega_4/Documentacio_Vampirol_dark_Albert_Montes.docx`).
+   - **Guión oficial de la documentación** (captura aportada por el usuario): 10. Fase de proves: 10.1 pla de proves dels mòduls principals (mòdul que es comprova, dades d'entrada, sortida obtinguda, sortida esperada), 10.2 conclusions, 10.3 usabilitat (simulació de proves amb usuaris o amb aplicacions que simulin usuaris). 11. Anàlisi de recursos i costos (llicencies, cost en hores per perfils: programador, analista, cap de projecte). 12. Relació final del compliment de tasques (còpia de la primera previsió i comparació amb el resultat final, amb les desviacions). **13. Conclusions i opinió personal sobre el projecte. 14. Opcional: possible evolució i millora del projecte. 15. Bibliografia i webgrafia. 16. Annexos (per exemple: manual d'usuari, manual de configuració, manual de manteniment).** Moodle dice "puntos hasta el 14", pero el guión lista hasta el 16: incluir los 16 por seguridad.
 2. **Documentación final (Word, en catalán, cambios en amarillo, sobre copia):** actualizar 9.4 y 10.6 con el despliegue real y los resultados de la tabla 22 (con capturas), 10.1, 10.7, apartado 11 y 4 (horas/costes), apartado 12 (T19–T21 completadas el 08–09/12, T22, T7/T15, desviaciones, Roadmap/Kanban), portada/índice/numeración/pies de foto/estilos, **conclusiones, mejoras futuras, bibliografía y anexos** (puntos 13–14), y exportar a PDF.
 3. **Vídeo ≤ 10 min en .mp4:** guion en `GUION_VIDEO.md`; preparar la demo, grabar, editar, comprobar duración y subir a Moodle. Ajustar el cierre según la respuesta sobre usabilidad.
 4. **GitHub Projects:** cerrar con comentario las issues terminadas (incluidas #21–#23 = T19–T21), reprogramar/dejar abiertas #16, #19, #20, comprobar #25–#27, y hacer capturas para 12.1 y 12.4.
-5. **Después de entregar:** revocar el token, subir el workflow de CI desde la web, valorar CD, publicación barata en internet, completar PNJ/Recursos y endurecimiento de seguridad (ficheros subidos, límite de intentos).
+5. **CI:** mover `ci.yml` de la raíz a `.github/workflows/ci.yml` desde la web de GitHub (ver sección 3).
+6. **Después de entregar:** revocar el token, valorar CD, publicación barata en internet, completar PNJ/Recursos y endurecimiento de seguridad (ficheros subidos, límite de intentos).
 
 ## 8. Ficheros relacionados
 - `docs/handoff/PENDIENTE.md` — lista detallada de tareas por prioridad.

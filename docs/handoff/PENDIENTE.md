@@ -8,12 +8,22 @@ Criterio de aceptación global: **documentación completa hasta el punto 14 + v�
 
 ## P0. Preguntas que debe responder el usuario antes de tocar el documento
 
-1. **Pruebas de usabilidad (10.7 y cronograma).** ¿Se hicieron con personas reales? ¿Con quién, cuándo, qué resultados?
-   - Si **no**, quitar de la tabla los participantes y resultados no reales y dejar claro que es una **simulación/autoevaluación** (o, si hay tiempo hoy, hacer 2–3 pruebas rápidas reales y documentar lo que pase de verdad). **No inventar.**
-   - Si **sí**, que el texto del 10.7, el cronograma y la tabla 12.2 digan lo mismo (hechas, con fecha).
-2. **Horas.** ¿Confirma que las horas reales aproximadas son las de la tabla 12.2 (46 h hasta el 04/12 + ~18 h restantes ≈ 64 h)? Hay que **unificar** las horas en tres sitios: planificación (apartado 4 y CSV, 60 h), cálculo de costes (apartado 11, hoy 60 h = 1.741,00 € de personal; total 1.769,10 €) y estimación real (tabla 12.2). Decidir una cifra y propagarla (si cambian las horas, recalcular el coste de personal y el de portátil/electricidad, que dependen de las horas).
-3. **Fichero maestro del Word.** Confirmar cuál es el vigente (`docs/entregues/Entrega_4/Documentacio_Vampirol_dark_Albert_Montes.docx`) y si hay copia "light".
-4. **Guion de la entrega final:** confirmar con el enunciado de Moodle qué son exactamente los puntos 13 y 14 (conclusiones, bibliografía, anexos...), porque este documento no los lista.
+**Respuestas ya dadas por el usuario (09/12):**
+
+1. **Pruebas de usabilidad (10.7 y cronograma): NO se han hecho con personas reales; el usuario intentará hacerlas.** El guión oficial admite una simulación ("simulació de proves amb usuaris o amb aplicacions que simulin usuaris"). Por tanto:
+   - Si no se hacen, la tabla y el texto deben decir claramente que es una **simulación** y quitar participantes/resultados que no sean reales; el cronograma y la tabla 12.2 deben decir lo mismo (T17 parcial).
+   - Si se hacen, documentar solo lo que pase de verdad (quién, cuándo, resultados) y actualizar el 10.7, el cronograma y la 12.2.
+   - **No inventar participantes ni resultados.**
+2. **Horas reales: "se definirán más adelante".** Hasta que el usuario dé la cifra, no unificar. Cuando la dé, hay que **unificarla** en tres sitios: planificación (apartado 4 y CSV, 60 h), costes (apartado 11, hoy 60 h = 1.741,00 € de personal; total 1.769,10 €) y estimación real (tabla 12.2, hoy ~46 h hasta el 04/12 + ~18 h ≈ 64 h aproximadas). Si cambian, recalcular el coste de personal y el de portátil/electricidad.
+3. **Fichero maestro del Word:** confirmar con el usuario (probable `docs/entregues/Entrega_4/Documentacio_Vampirol_dark_Albert_Montes.docx`).
+4. **Guión oficial de la documentación** (captura del usuario). Moodle habla de "hasta el punto 14", pero el guión llega al 16; incluir los 16:
+   - 10. Fase de proves: 10.1 pla de proves dels mòduls principals (mòdul, dades d'entrada, sortida obtinguda, sortida esperada); 10.2 conclusions; 10.3 usabilitat (simulació admesa).
+   - 11. Anàlisi de recursos i costos (llicències, cost en hores per perfils).
+   - 12. Relació final del compliment de tasques (còpia de la primera previsió i comparació amb el resultat final; desviacions).
+   - **13. Conclusions i opinió personal sobre el projecte.**
+   - **14. Opcional: possible evolució i millora del projecte.**
+   - **15. Bibliografia i webgrafia.**
+   - **16. Annexos** (per exemple, manual d'usuari, manual de configuració i manual de manteniment).
 
 ---
 
@@ -32,7 +42,10 @@ Editar sobre una **copia** del docx del usuario (técnica JSZip descrita en el c
   - 12.4: actualizar con el estado real y las capturas del Roadmap y del Kanban (el usuario las hace tras actualizar GitHub Projects).
   - Declarar que las fechas y horas reales son **aproximadas** (nota ya añadida bajo la tabla).
 - [ ] **Resumen/portada/índice:** portada, índice automático, numeración de páginas, pies de foto en todas las figuras y tablas, coherencia de estilos (requisito explícito de Moodle). Actualizar la tabla de contenidos y las listas de figuras/tablas.
-- [ ] **Puntos 13 y 14 del guion** (según P0.4): conclusiones (qué se logró, qué quedó fuera, aprendizaje, desviaciones), mejoras futuras (PNJ/bestiario, biblioteca de recursos, límite de intentos de invitación, validación de archivos subidos, despliegue más barato y cómodo con gunicorn/PaaS/VPS y CD con GitHub Actions), **bibliografía** (la webgrafía del 6.5 ya existe; añadir Django, Apache `mod_wsgi`, MariaDB, Ubuntu, Bootstrap...), **anexos** (código relevante, capturas, configuración de Apache y env sin secretos, resultado de los tests, guion del vídeo si se quiere).
+- [ ] **Punto 13. Conclusions i opinió personal:** què s'ha aconseguit, què ha quedat fora (PNJ/bestiari i recursos), aprenentatge, desviacions de planificació (honestes) i opinió personal.
+- [ ] **Punto 14 (opcional). Evolució i millora:** mòduls pendents, límit d'intents als codis d'invitació, validació d'arxius pujats, desplegament més barat i còmode (gunicorn/PaaS/VPS) i CD amb GitHub Actions, mapa interactiu i diari.
+- [ ] **Punto 15. Bibliografia i webgrafia:** la webgrafia del 6.5 ja existeix; afegir Django, Apache `mod_wsgi`, MariaDB, Ubuntu Server, Bootstrap, VirtualBox, etc.
+- [ ] **Punto 16. Annexos:** manual d'usuari (com registrar-se, crear crònica, unir-se, crear i editar fitxa, mode de partida), **manual de configuració** (desplegament a les 2 VMs: xarxa, MariaDB, Apache/mod_wsgi, HTTPS, UFW, fitxer d'entorn sense secrets; tot a la secció 6 de `CONTEXTO_PARA_IA.md`) i **manual de manteniment** (actualitzacions, còpies de seguretat de MariaDB, renovació del certificat, logs d'Apache, migracions).
 - [ ] **Coherencia con el repo y el vídeo:** que 32 tests, 2 VMs, HTTPS autofirmado y PNJ/Recursos pendientes se digan igual en documento, README y vídeo.
 - [ ] Pendientes amarillos antiguos: algunas fuentes de precios de la webgrafía (Roll20 y Obsidian Portal) el usuario decidió **no verificar** y **no poner**; capturas de 9.5 ya hechas por el usuario.
 - [ ] Exportar a **PDF** y comprobar que el formato y las figuras salen bien.
@@ -64,7 +77,7 @@ Editar sobre una **copia** del docx del usuario (técnica JSZip descrita en el c
 ## P3. Después de entregar (no urgente)
 
 - [ ] **Revocar el token de GitHub** pegado en el chat. Rotar la contraseña del usuario `vampirol` de MariaDB y la `DJANGO_SECRET_KEY` si se quiere mantener la VM.
-- [ ] Subir el workflow de **CI** (`.github/workflows/ci.yml`): el token no tiene el permiso `workflow`, así que debe crearlo el usuario desde la web de GitHub o desde su sesión personal. Contenido en `CONTEXTO_PARA_IA.md`, sección 3.
+- [ ] **CI:** el workflow `ci.yml` está en la **raíz** del repo y por eso no se ejecuta. Debe moverse a `.github/workflows/ci.yml` desde la web de GitHub (abrir el fichero → Edit → cambiar el nombre a `.github/workflows/ci.yml` → Commit). El token de la IA no puede subir workflows (falta el permiso `workflow`). Tras moverlo, comprobar que la pestaña Actions lo ejecuta en verde.
 - [ ] **CD** (despliegue automático por SSH tras pasar CI): solo después de tener el despliegue manual estable y copias de seguridad de MariaDB; las credenciales solo como *Secrets*.
 - [ ] Publicación barata y cómoda para uso real (el usuario lo quiere cuando acabe el módulo): VPS pequeño o PaaS, con `gunicorn`, `whitenoise`, base de datos persistente, almacenamiento para `media/`, variables de entorno y dominio real con Let's Encrypt. No es necesario para aprobar el módulo.
 - [ ] Código: vistas de PNJ/Bestiario y Biblioteca de recursos, validación de archivos subidos, límite de intentos del código de invitación, arreglar el comentario mal codificado de `requirements.txt`, valorar `python-dotenv` (el documento 7.3 la menciona; hoy se usa un cargador propio en `wsgi.py`).
