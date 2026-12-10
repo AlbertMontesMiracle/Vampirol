@@ -1,0 +1,29 @@
+<div class="card card-vampirol p-4 mb-4">
+    <h5 class="border-bottom border-danger pb-2 mb-3" style="color: #eb3b4a;">Méritos y Defectos</h5>
+    <div class="row small">
+        <div class="col-md-6">
+            <h6 class="text-secondary text-uppercase small">Méritos</h6>
+            {% if personatge.merits_defectes_json.merits %}
+                <ul class="list-unstyled mb-0">
+                    {% for m in personatge.merits_defectes_json.merits %}
+                        <li class="py-1 border-bottom border-secondary">{{ m.nom }} <span class="text-secondary">({{ m.cost }}{% if m.tipus %} · {{ m.tipus }}{% endif %})</span></li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted mb-0">Sin méritos.</p>
+            {% endif %}
+        </div>
+        <div class="col-md-6">
+            <h6 class="text-secondary text-uppercase small">Defectos</h6>
+            {% if personatge.merits_defectes_json.defectes %}
+                <ul class="list-unstyled mb-0">
+                    {% for d in personatge.merits_defectes_json.defectes %}
+                        <li class="py-1 border-bottom border-secondary">{{ d.nom }} <span class="text-secondary">({{ d.cost }}{% if d.tipus %} · {{ d.tipus }}{% endif %})</span></li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted mb-0">Sin defectos.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>

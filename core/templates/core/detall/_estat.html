@@ -1,4 +1,4 @@
-    <!-- Estado, Sangre, Voluntad, XP y Méritos/Defectos -->
+    <!-- Estado, Sangre, Voluntad y XP -->
     <div class="row g-4 mb-4">
         <div class="col-md-6">
             <div class="card card-vampirol p-4 h-100">
@@ -44,33 +44,52 @@
 
         <div class="col-md-6">
             <div class="card card-vampirol p-4 h-100">
-                <h5 class="border-bottom border-danger pb-2 mb-3" style="color: #eb3b4a;">Méritos y Defectos</h5>
-                <div class="row small">
-                    <div class="col-6">
-                        <h6 class="text-secondary text-uppercase small">Méritos</h6>
-                        {% if personatge.merits_defectes_json.merits %}
-                            <ul class="list-unstyled mb-0">
-                                {% for m in personatge.merits_defectes_json.merits %}
-                                    <li class="py-1 border-bottom border-secondary">{{ m.nom }} <span class="text-secondary">({{ m.cost }}{% if m.tipus %} · {{ m.tipus }}{% endif %})</span></li>
-                                {% endfor %}
-                            </ul>
-                        {% else %}
-                            <p class="text-muted mb-0">Sin méritos.</p>
-                        {% endif %}
+                <h5 class="border-bottom border-danger pb-2 mb-3" style="color: #eb3b4a;">Salud</h5>
+                {% with s=personatge.salut_armadura_json.salut %}
+                <div class="small">
+                    <div class="row align-items-center gx-2 pb-1 mb-1 border-bottom border-secondary text-secondary">
+                        <span class="col">Nivel</span><span class="col-auto text-center" style="width: 3rem;">Pen.</span>
+                        <span class="col-auto text-center" style="width: 5rem;">Normal</span><span class="col-auto text-center" style="width: 5rem;">Agravado</span>
                     </div>
-                    <div class="col-6">
-                        <h6 class="text-secondary text-uppercase small">Defectos</h6>
-                        {% if personatge.merits_defectes_json.defectes %}
-                            <ul class="list-unstyled mb-0">
-                                {% for d in personatge.merits_defectes_json.defectes %}
-                                    <li class="py-1 border-bottom border-secondary">{{ d.nom }} <span class="text-secondary">({{ d.cost }}{% if d.tipus %} · {{ d.tipus }}{% endif %})</span></li>
-                                {% endfor %}
-                            </ul>
-                        {% else %}
-                            <p class="text-muted mb-0">Sin defectos.</p>
-                        {% endif %}
+                    {% with a=personatge.salut_armadura_json.salut_agravat %}
+                    <div class="sessio-salut-nivell row align-items-center gx-2 py-1 border-bottom border-secondary" data-nivell="magullat">
+                        <span class="col">Magullado</span><span class="col-auto text-secondary text-center" style="width: 3rem;">0</span>
+                        <span class="col-auto text-center" style="width: 5rem;"><input type="checkbox" class="form-check-input sessio-salut" aria-label="Daño normal: Magullado" {% if s.magullat %}checked{% endif %}></span>
+                        <span class="col-auto text-center" style="width: 5rem;"><input type="checkbox" class="form-check-input sessio-salut-agravat" aria-label="Daño agravado: Magullado" {% if a.magullat %}checked{% endif %}></span>
                     </div>
+                    <div class="sessio-salut-nivell row align-items-center gx-2 py-1 border-bottom border-secondary" data-nivell="lastimat">
+                        <span class="col">Lastimado</span><span class="col-auto text-secondary text-center" style="width: 3rem;">−1</span>
+                        <span class="col-auto text-center" style="width: 5rem;"><input type="checkbox" class="form-check-input sessio-salut" aria-label="Daño normal: Lastimado" {% if s.lastimat %}checked{% endif %}></span>
+                        <span class="col-auto text-center" style="width: 5rem;"><input type="checkbox" class="form-check-input sessio-salut-agravat" aria-label="Daño agravado: Lastimado" {% if a.lastimat %}checked{% endif %}></span>
+                    </div>
+                    <div class="sessio-salut-nivell row align-items-center gx-2 py-1 border-bottom border-secondary" data-nivell="lesionat">
+                        <span class="col">Lesionado</span><span class="col-auto text-secondary text-center" style="width: 3rem;">−1</span>
+                        <span class="col-auto text-center" style="width: 5rem;"><input type="checkbox" class="form-check-input sessio-salut" aria-label="Daño normal: Lesionado" {% if s.lesionat %}checked{% endif %}></span>
+                        <span class="col-auto text-center" style="width: 5rem;"><input type="checkbox" class="form-check-input sessio-salut-agravat" aria-label="Daño agravado: Lesionado" {% if a.lesionat %}checked{% endif %}></span>
+                    </div>
+                    <div class="sessio-salut-nivell row align-items-center gx-2 py-1 border-bottom border-secondary" data-nivell="ferit">
+                        <span class="col">Herido</span><span class="col-auto text-secondary text-center" style="width: 3rem;">−2</span>
+                        <span class="col-auto text-center" style="width: 5rem;"><input type="checkbox" class="form-check-input sessio-salut" aria-label="Daño normal: Herido" {% if s.ferit %}checked{% endif %}></span>
+                        <span class="col-auto text-center" style="width: 5rem;"><input type="checkbox" class="form-check-input sessio-salut-agravat" aria-label="Daño agravado: Herido" {% if a.ferit %}checked{% endif %}></span>
+                    </div>
+                    <div class="sessio-salut-nivell row align-items-center gx-2 py-1 border-bottom border-secondary" data-nivell="malferit">
+                        <span class="col">Malherido</span><span class="col-auto text-secondary text-center" style="width: 3rem;">−2</span>
+                        <span class="col-auto text-center" style="width: 5rem;"><input type="checkbox" class="form-check-input sessio-salut" aria-label="Daño normal: Malherido" {% if s.malferit %}checked{% endif %}></span>
+                        <span class="col-auto text-center" style="width: 5rem;"><input type="checkbox" class="form-check-input sessio-salut-agravat" aria-label="Daño agravado: Malherido" {% if a.malferit %}checked{% endif %}></span>
+                    </div>
+                    <div class="sessio-salut-nivell row align-items-center gx-2 py-1 border-bottom border-secondary" data-nivell="tullit">
+                        <span class="col">Tullido</span><span class="col-auto text-secondary text-center" style="width: 3rem;">−5</span>
+                        <span class="col-auto text-center" style="width: 5rem;"><input type="checkbox" class="form-check-input sessio-salut" aria-label="Daño normal: Tullido" {% if s.tullit %}checked{% endif %}></span>
+                        <span class="col-auto text-center" style="width: 5rem;"><input type="checkbox" class="form-check-input sessio-salut-agravat" aria-label="Daño agravado: Tullido" {% if a.tullit %}checked{% endif %}></span>
+                    </div>
+                    <div class="sessio-salut-nivell row align-items-center gx-2 py-1" data-nivell="incapacitat">
+                        <span class="col">Incapacitado</span><span class="col-auto text-secondary text-center" style="width: 3rem;"></span>
+                        <span class="col-auto text-center" style="width: 5rem;"><input type="checkbox" class="form-check-input sessio-salut" aria-label="Daño normal: Incapacitado" {% if s.incapacitat %}checked{% endif %}></span>
+                        <span class="col-auto text-center" style="width: 5rem;"><input type="checkbox" class="form-check-input sessio-salut-agravat" aria-label="Daño agravado: Incapacitado" {% if a.incapacitat %}checked{% endif %}></span>
+                    </div>
+                    {% endwith %}
                 </div>
+                {% endwith %}
             </div>
         </div>
     </div>

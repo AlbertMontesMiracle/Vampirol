@@ -187,7 +187,10 @@ def editar_personatge(request, campanya_id, personatge_id):
             messages.error(request, "El nom i el clan del personatge són obligatoris.")
             return render(request, "core/crear_personatge.html", contexte)
 
-        camps = camps_personatge(request.POST, clan, personatge.salut_armadura_json.get("salut"))
+        camps = camps_personatge(
+            request.POST, clan, personatge.salut_armadura_json.get("salut"),
+            personatge.salut_armadura_json.get("salut_agravat"),
+        )
         personatge.nom = nom
         personatge.clan = clan
         for clau, valor in camps.items():

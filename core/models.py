@@ -67,6 +67,15 @@ def default_salut_armadura():
             "tullit": False,
             "incapacitat": False,
         },
+        "salut_agravat": {
+            "magullat": False,
+            "lastimat": False,
+            "lesionat": False,
+            "ferit": False,
+            "malferit": False,
+            "tullit": False,
+            "incapacitat": False,
+        },
         "armadura": {
             "classe": "",
             "valor": 0,

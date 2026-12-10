@@ -132,6 +132,8 @@ class FitxaPersonatgeTests(TestCase):
         self.client.force_login(self.jugador)
         resposta = self.client.post(reverse("crear_personatge", args=[self.campanya.id]), {
             "nom": "Elena", "clan": "Toreador", "forca": "3", "generacio": "11",
+            "naturalesa": "", "conducta": "",
+            "naturalesa_select": "Autócrata", "conducta_select": "Celebrante",
             "reserva_sang_max": "12", "reserva_sang_actual": "12",
         })
         self.assertEqual(resposta.status_code, 302)
@@ -139,6 +141,21 @@ class FitxaPersonatgeTests(TestCase):
         self.assertEqual(pj.atributs_json["fisics"]["forca"], 3)
         self.assertEqual(pj.generacio, 11)
         self.assertEqual(pj.jugador, self.jugador)
+        self.assertEqual(pj.naturalesa, "Autócrata")
+        self.assertEqual(pj.conducta, "Celebrante")
+
+        resposta = self.client.post(reverse("crear_personatge", args=[self.campanya.id]), {
+            "nom": "Bruna",
+            "clan": "Brujah",
+            "naturalesa_select": "__CUSTOM__",
+            "naturalesa_custom": "Estratega",
+            "conducta_select": "__CUSTOM__",
+            "conducta_custom": "Exploradora",
+        })
+        self.assertEqual(resposta.status_code, 302)
+        pj_personalitzat = PersonatgePJ.objects.get(nom="Bruna")
+        self.assertEqual(pj_personalitzat.naturalesa, "Estratega")
+        self.assertEqual(pj_personalitzat.conducta, "Exploradora")
 
     def test_crear_personatge_sense_nom_no_es_crea(self):
         self.client.force_login(self.jugador)
@@ -169,10 +186,30 @@ class FitxaPersonatgeTests(TestCase):
         self.assertEqual(resposta.status_code, 404)
 
     def test_notes_privades_nomes_per_al_propietari_i_el_narrador(self):
+        self.pj.poders_json["disciplines"] = {"Celeridad": 3}
+        self.pj.save(update_fields=["poders_json"])
         self.client.force_login(self.intrus)
         self.assertNotContains(self.client.get(self.url("detall_personatge")), "SECRET-DEL-JUGADOR")
         self.client.force_login(self.jugador)
-        self.assertContains(self.client.get(self.url("detall_personatge")), "SECRET-DEL-JUGADOR")
+        respuesta = self.client.get(self.url("detall_personatge"))
+        self.assertContains(respuesta, "SECRET-DEL-JUGADOR")
+        html = respuesta.content.decode()
+
+        self.assertContains(respuesta, "Celeridad")
+        self.assertContains(respuesta, 'src="/static/js/partida.js"')
+        self.assertLess(html.index("Ventajas"), html.index("Disciplinas"))
+        self.assertLess(html.index("Disciplinas"), html.index("Estado, Sangre y Experiencia"))
+        self.assertLess(html.index("Estado, Sangre y Experiencia"), html.index("Salud"))
+        self.assertLess(html.index("Salud"), html.index("Sendas, Rituales"))
+        self.assertLess(html.index("Sendas, Rituales"), html.index("Méritos y Defectos"))
+        self.assertNotContains(respuesta, "Clic para ajustar en partida")
+        self.assertIn("Agravado", html)
+        self.assertEqual(html.count('class="form-check-input sessio-salut-agravat"'), 7)
+        voluntad = html.split('data-target="sessio_voluntat_actual">', 1)[1].split("</div>", 1)[0]
+        self.assertEqual(voluntad.count('class="dot-v20"'), 10)
+        camino = html.split('data-target="sessio_puntuacio_cami">', 1)[1].split("</div>", 1)[0]
+        self.assertEqual(camino.count('class="dot-v20"'), 10)
+
         self.client.force_login(self.narrador)
         self.assertContains(self.client.get(self.url("detall_personatge")), "SECRET-DEL-JUGADOR")
 
@@ -196,11 +233,13 @@ class FitxaPersonatgeTests(TestCase):
 
     def test_editar_conserva_la_salut(self):
         self.pj.salut_armadura_json["salut"]["ferit"] = True
+        self.pj.salut_armadura_json["salut_agravat"]["ferit"] = True
         self.pj.save()
         self.client.force_login(self.jugador)
         self.client.post(self.url("editar_personatge"), {"nom": "Rodrigo", "clan": "Ventrue"})
         self.pj.refresh_from_db()
         self.assertTrue(self.pj.salut_armadura_json["salut"]["ferit"])
+        self.assertTrue(self.pj.salut_armadura_json["salut_agravat"]["ferit"])
 
     def desar_sessio(self, payload):
         return self.client.post(
@@ -218,11 +257,22 @@ class FitxaPersonatgeTests(TestCase):
     def test_sessio_actualitza_salut_atributs_i_xp(self):
         self.client.force_login(self.jugador)
         self.desar_sessio({
-            "salut": {"lesionat": True}, "xp_total": "20",
+            "salut": {"malferit": True},
+            "salut_agravat": {"tullit": True},
+            "xp_total": "20",
             "atributs": {"fisics": {"forca": 4}}, "habilitats": {"talents": {"alerta": 2}},
         })
         self.pj.refresh_from_db()
-        self.assertTrue(self.pj.salut_armadura_json["salut"]["lesionat"])
+        salut = self.pj.salut_armadura_json["salut"]
+        agravada = self.pj.salut_armadura_json["salut_agravat"]
+        self.assertTrue(all(salut[nivell] for nivell in (
+            "magullat", "lastimat", "lesionat", "ferit", "malferit",
+        )))
+        self.assertFalse(salut["tullit"])
+        self.assertTrue(all(agravada[nivell] for nivell in (
+            "magullat", "lastimat", "lesionat", "ferit", "malferit", "tullit",
+        )))
+        self.assertFalse(agravada["incapacitat"])
         self.assertEqual(self.pj.xp_total, 20)
         self.assertEqual(self.pj.atributs_json["fisics"]["forca"], 4)
         self.assertEqual(self.pj.habilitats_json["talents"]["alerta"], 2)

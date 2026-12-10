@@ -1,23 +1,6 @@
-    <!-- Salud, Sendas, Rituales, Otros rasgos y Trastornos -->
+    <!-- Sendas, Rituales, Otros rasgos y Trastornos -->
     <div class="row g-4 mb-4">
-        <div class="col-md-4">
-            <div class="card card-vampirol p-4 h-100">
-                <h5 class="border-bottom border-danger pb-2 mb-3" style="color: #eb3b4a;">Salud</h5>
-                {% with s=personatge.salut_armadura_json.salut %}
-                <div class="small">
-                    <label class="d-flex justify-content-between py-1 border-bottom border-secondary"><span>Magullado</span><span class="text-secondary">0 <input type="checkbox" class="form-check-input ms-2 sessio-salut" data-nivell="magullat" {% if s.magullat %}checked{% endif %}></span></label>
-                    <label class="d-flex justify-content-between py-1 border-bottom border-secondary"><span>Lastimado</span><span class="text-secondary">−1 <input type="checkbox" class="form-check-input ms-2 sessio-salut" data-nivell="lastimat" {% if s.lastimat %}checked{% endif %}></span></label>
-                    <label class="d-flex justify-content-between py-1 border-bottom border-secondary"><span>Lesionado</span><span class="text-secondary">−1 <input type="checkbox" class="form-check-input ms-2 sessio-salut" data-nivell="lesionat" {% if s.lesionat %}checked{% endif %}></span></label>
-                    <label class="d-flex justify-content-between py-1 border-bottom border-secondary"><span>Herido</span><span class="text-secondary">−2 <input type="checkbox" class="form-check-input ms-2 sessio-salut" data-nivell="ferit" {% if s.ferit %}checked{% endif %}></span></label>
-                    <label class="d-flex justify-content-between py-1 border-bottom border-secondary"><span>Malherido</span><span class="text-secondary">−2 <input type="checkbox" class="form-check-input ms-2 sessio-salut" data-nivell="malferit" {% if s.malferit %}checked{% endif %}></span></label>
-                    <label class="d-flex justify-content-between py-1 border-bottom border-secondary"><span>Tullido</span><span class="text-secondary">−5 <input type="checkbox" class="form-check-input ms-2 sessio-salut" data-nivell="tullit" {% if s.tullit %}checked{% endif %}></span></label>
-                    <label class="d-flex justify-content-between py-1"><span>Incapacitado</span><span class="text-secondary"><input type="checkbox" class="form-check-input ms-2 sessio-salut" data-nivell="incapacitat" {% if s.incapacitat %}checked{% endif %}></span></label>
-                </div>
-                {% endwith %}
-            </div>
-        </div>
-
-        <div class="col-md-8">
+        <div class="col-12">
             <div class="card card-vampirol p-4 h-100">
                 <h5 class="border-bottom border-danger pb-2 mb-3" style="color: #eb3b4a;">Sendas, Rituales, Otros Rasgos y Trastornos</h5>
                 <div class="row small g-3">
