@@ -68,10 +68,19 @@ def _llista_dicts(valor, claus_text=("nom",), claus_enter=("cost", "nivell")):
     return resultat
 
 
-def camps_personatge(post, clan, salut_actual=None):
+def camps_personatge(post, clan, salut_actual=None, salut_agravat_actual=None):
     """Camps del model PersonatgePJ a partir del formulari (sense campanya, jugador, nom, clan ni imatge)."""
     def g(clau):
         return post.get(clau, '').strip()
+
+    def g_arquetip(clau):
+        clau_seleccio = f"{clau}_select"
+        if clau_seleccio not in post:
+            return g(clau)
+        seleccio = g(clau_seleccio)
+        if seleccio == "__CUSTOM__":
+            return g(f"{clau}_custom")
+        return seleccio or g(clau)
 
     aparenca_min = 0 if clan == "Nosferatu" else 1
     atributs = {
@@ -121,6 +130,8 @@ def camps_personatge(post, clan, salut_actual=None):
     salut_armadura = default_salut_armadura()
     if salut_actual:
         salut_armadura["salut"] = salut_actual
+    if salut_agravat_actual:
+        salut_armadura["salut_agravat"] = salut_agravat_actual
     salut_armadura["armadura"] = {
         "classe": g('armadura_classe'),
         "valor": enter(post.get('armadura_valor'), 0, 0, 10),
@@ -166,8 +177,8 @@ def camps_personatge(post, clan, salut_actual=None):
     return {
         "generacio": enter(post.get('generacio'), 12, 7, 13),
         "sire": g('sire'),
-        "naturalesa": g('naturalesa'),
-        "conducta": g('conducta'),
+        "naturalesa": g_arquetip('naturalesa'),
+        "conducta": g_arquetip('conducta'),
         "concepte": g('concepte'),
         "cami": g('cami') or CAMI_PER_DEFECTE,
         "puntuacio_cami": enter(post.get('puntuacio_cami'), 7, 1, 10),
@@ -231,11 +242,26 @@ def aplicar_canvis_sessio(pj, data):
         pj.puntuacio_cami = enter(data["puntuacio_cami"], pj.puntuacio_cami, 1, 10)
 
     salut = data.get("salut")
-    if isinstance(salut, dict):
+    salut_agravat = data.get("salut_agravat")
+    if isinstance(salut, dict) or isinstance(salut_agravat, dict):
         actual = pj.salut_armadura_json.setdefault("salut", {})
+        agravada_actual = pj.salut_armadura_json.setdefault(
+            "salut_agravat", {nivell: False for nivell in NIVELLS_SALUT}
+        )
         for nivell in NIVELLS_SALUT:
-            if nivell in salut:
+            if isinstance(salut, dict) and nivell in salut:
                 actual[nivell] = bool(salut[nivell])
+            if isinstance(salut_agravat, dict) and nivell in salut_agravat:
+                agravada_actual[nivell] = bool(salut_agravat[nivell])
+
+        for marques in (actual, agravada_actual):
+            nivells_marcats = [
+                index for index, nivell in enumerate(NIVELLS_SALUT)
+                if marques.get(nivell, False)
+            ]
+            if nivells_marcats:
+                for nivell in NIVELLS_SALUT[:max(nivells_marcats) + 1]:
+                    marques[nivell] = True
 
     atributs = data.get("atributs")
     if isinstance(atributs, dict):

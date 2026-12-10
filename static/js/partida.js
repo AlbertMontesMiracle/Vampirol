@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (inp === inpVol) {
             const max = parseInt(inp.dataset.max || '10', 10);
             group.querySelectorAll('.dot-v20').forEach(dot => {
-                if (parseInt(dot.dataset.val, 10) > max) dot.remove();
+                if (parseInt(dot.dataset.val, 10) > max) dot.classList.add('bloquejat');
             });
         }
         if (!editable) {
@@ -50,11 +50,47 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     pintarSang();
 
+    const filesSalut = [...panell.querySelectorAll('.sessio-salut-nivell')];
+    function completarSalutInicial(selector) {
+        const ultimaMarcada = filesSalut.reduce(
+            (ultima, fila, index) => fila.querySelector(selector).checked ? index : ultima,
+            -1,
+        );
+        filesSalut.forEach((fila, index) => {
+            if (index <= ultimaMarcada) fila.querySelector(selector).checked = true;
+        });
+    }
+    completarSalutInicial('.sessio-salut');
+    completarSalutInicial('.sessio-salut-agravat');
+
     if (!editable) {
         panell.querySelectorAll('input[type="number"], textarea, .sessio-salut')
             .forEach(el => { el.disabled = true; });
+        panell.querySelectorAll('.sessio-salut-agravat')
+            .forEach(el => { el.disabled = true; });
         return;
     }
+
+    panell.addEventListener('change', e => {
+        const control = e.target.closest('.sessio-salut, .sessio-salut-agravat');
+        const fila = control && control.closest('.sessio-salut-nivell');
+        if (!fila) return;
+
+        const files = [...panell.querySelectorAll('.sessio-salut-nivell')];
+        const index = files.indexOf(fila);
+        const selector = control.classList.contains('sessio-salut-agravat')
+            ? '.sessio-salut-agravat'
+            : '.sessio-salut';
+        if (control.checked) {
+            files.slice(0, index).forEach(filaAnterior => {
+                filaAnterior.querySelector(selector).checked = true;
+            });
+        } else {
+            files.slice(index + 1).forEach(filaPosterior => {
+                filaPosterior.querySelector(selector).checked = false;
+            });
+        }
+    });
 
     panell.addEventListener('click', e => {
         const dot = e.target.closest('.dot-v20');
@@ -65,6 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const minim = parseInt(inp.dataset.min || '0', 10);
             const clicat = parseInt(dot.dataset.val, 10);
             const actual = parseInt(inp.value || '0', 10);
+            if (inp === inpVol && clicat > parseInt(inp.dataset.max || '10', 10)) return;
             inp.value = String(Math.max(minim, clicat === actual ? clicat - 1 : clicat));
             pintar(group, parseInt(inp.value, 10));
             return;
@@ -97,7 +134,11 @@ document.addEventListener('DOMContentLoaded', () => {
     function recollirDades() {
         const salut = {};
         panell.querySelectorAll('.sessio-salut').forEach(chk => {
-            salut[chk.dataset.nivell] = chk.checked;
+            salut[chk.closest('.sessio-salut-nivell').dataset.nivell] = chk.checked;
+        });
+        const salutAgravada = {};
+        panell.querySelectorAll('.sessio-salut-agravat').forEach(chk => {
+            salutAgravada[chk.closest('.sessio-salut-nivell').dataset.nivell] = chk.checked;
         });
         const dades = {
             reserva_sang_actual: inpSangAct?.value,
@@ -106,6 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
             xp_gastada: document.getElementById('sessio_xp_gastada')?.value,
             puntuacio_cami: document.getElementById('sessio_puntuacio_cami')?.value,
             salut,
+            salut_agravat: salutAgravada,
             atributs: valorsAgrupats('.sessio-attr'),
             habilitats: valorsAgrupats('.sessio-hab'),
             disciplines: valorsPerClau('.sessio-disc', 'nom'),

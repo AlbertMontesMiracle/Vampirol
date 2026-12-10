@@ -2,24 +2,7 @@
     <div class="card card-vampirol p-4 mb-4">
         <h5 class="border-bottom border-danger pb-2 mb-3" style="color: #eb3b4a;">Ventajas</h5>
         <div class="row g-4">
-            <div class="col-md-4">
-                <h6 class="text-secondary text-uppercase small mb-2">Disciplinas</h6>
-                {% if personatge.poders_json.disciplines %}
-                    {% for nom, nivell in personatge.poders_json.disciplines.items %}
-                        <div class="d-flex justify-content-between align-items-center py-1 border-bottom border-secondary small">
-                            <span>{{ nom }}</span>
-                            <input type="hidden" id="sessio_disc_{{ forloop.counter }}" class="sessio-disc" data-nom="{{ nom }}" data-min="0" value="{{ nivell }}">
-                            <div class="dots-group" data-target="sessio_disc_{{ forloop.counter }}">
-                                <span class="dot-v20" data-val="1"></span><span class="dot-v20" data-val="2"></span><span class="dot-v20" data-val="3"></span><span class="dot-v20" data-val="4"></span><span class="dot-v20" data-val="5"></span>
-                            </div>
-                        </div>
-                    {% endfor %}
-                {% else %}
-                    <p class="text-muted small mb-0">Sin disciplinas asignadas.</p>
-                {% endif %}
-            </div>
-
-            <div class="col-md-4">
+            <div class="col-md-6">
                 <h6 class="text-secondary text-uppercase small mb-2">Trasfondos</h6>
                 {% if personatge.virtuts_rerefons_json.rerefons %}
                     {% for nom, nivell in personatge.virtuts_rerefons_json.rerefons.items %}
@@ -36,7 +19,7 @@
                 {% endif %}
             </div>
 
-            <div class="col-md-4">
+            <div class="col-md-6">
                 <h6 class="text-secondary text-uppercase small mb-2">Virtudes y Camino</h6>
                 <div class="d-flex justify-content-between align-items-center py-1 border-bottom border-secondary small">
                     <span>Conciencia / Convicción</span>
